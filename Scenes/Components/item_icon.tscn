@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://cqy3mh5qxaae"]
+
+[ext_resource type="Script" uid="uid://janx81rynq1p" path="res://addons/primitives2d/circle2d.gd" id="1_circle"]
+[ext_resource type="Script" uid="uid://rgym63il5na3" path="res://addons/primitives2d/rectangle2d.gd" id="2_rectan"]
+
+[node name="ItemIcon" type="Control" unique_id=942870058]
+custom_minimum_size = Vector2(320, 320)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 320.0
+offset_bottom = 320.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Art" type="Node2D" parent="." unique_id=78946082]
+position = Vector2(160, 160)
+
+[node name="Backdrop" type="Node2D" parent="Art" unique_id=47354693]
+script = ExtResource("1_circle")
+position = Vector2(0, 0)
+color = Color(0.16, 0.19, 0.25, 1)
+radius = 154.0
+filled = true
+antialiased = true
+
+[node name="Ring" type="Node2D" parent="Art" unique_id=679019426]
+script = ExtResource("1_circle")
+position = Vector2(0, 0)
+color = Color(0.95, 0.76, 0.3, 1)
+radius = 154.0
+filled = false
+antialiased = true
+line_width = 6.0
+detail = 96
+
+[node name="Base" type="Node2D" parent="Art" unique_id=1488383641]
+script = ExtResource("2_rectan")
+position = Vector2(-20, 74)
+color = Color(0.62, 0.67, 0.74, 1)
+size = Vector2(130, 26)
+centered = true
+
+[node name="LowerArm" type="Node2D" parent="Art" unique_id=335211626]
+script = ExtResource("2_rectan")
+position = Vector2(-42, 24)
+rotation = 0.35
+color = Color(0.85, 0.88, 0.92, 1)
+size = Vector2(26, 96)
+centered = true
+
+[node name="UpperArm" type="Node2D" parent="Art" unique_id=674487540]
+script = ExtResource("2_rectan")
+position = Vector2(10, -40)
+rotation = 1.1
+color = Color(0.85, 0.88, 0.92, 1)
+size = Vector2(26, 104)
+centered = true
+
+[node name="Elbow" type="Node2D" parent="Art" unique_id=221081438]
+script = ExtResource("1_circle")
+position = Vector2(-30, -20)
+color = Color(0.62, 0.67, 0.74, 1)
+radius = 21.0
+filled = true
+antialiased = true
+
+[node name="Wrist" type="Node2D" parent="Art" unique_id=202474861]
+script = ExtResource("1_circle")
+position = Vector2(56, -64)
+color = Color(0.62, 0.67, 0.74, 1)
+radius = 19.0
+filled = true
+antialiased = true
+
+[node name="ClawTop" type="Node2D" parent="Art" unique_id=1705667414]
+script = ExtResource("2_rectan")
+position = Vector2(82, -72)
+rotation = -0.4
+color = Color(0.85, 0.88, 0.92, 1)
+size = Vector2(44, 12)
+centered = true
+
+[node name="ClawBottom" type="Node2D" parent="Art" unique_id=1337170421]
+script = ExtResource("2_rectan")
+position = Vector2(80, -46)
+rotation = 0.6
+color = Color(0.85, 0.88, 0.92, 1)
+size = Vector2(44, 12)
+centered = true

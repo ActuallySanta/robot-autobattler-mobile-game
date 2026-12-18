@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://d582maf15627"]
+
+[ext_resource type="Theme" uid="uid://d060ni3uxl0t" path="res://Themes/menu_theme.tres" id="1_menuth"]
+[ext_resource type="Script" uid="uid://dhcluol0soqr" path="res://Scripts/pre_fight_menu.gd" id="2_prefig"]
+[ext_resource type="PackedScene" uid="uid://bvnjrtw3iy6s" path="res://Scenes/Components/robot_figure.tscn" id="3_robotf"]
+[ext_resource type="PackedScene" uid="uid://dej8guifjv82" path="res://Scenes/Components/bot_breakdown_popup.tscn" id="4_botbre"]
+
+[node name="PreFightMenu" type="Control" unique_id=397350393]
+script = ExtResource("2_prefig")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_menuth")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1357827685]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09, 0.11, 0.15, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=806249249]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 48
+
+[node name="Columns" type="HBoxContainer" parent="Margin" unique_id=1324351720]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 16
+
+[node name="YourBot" type="VBoxContainer" parent="Margin/Columns" unique_id=1852084662]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 24
+
+[node name="StatsPanel" type="PanelContainer" parent="Margin/Columns/YourBot" unique_id=230852559]
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Margin/Columns/YourBot/StatsPanel" unique_id=531327125]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Margin/Columns/YourBot/StatsPanel/Content" unique_id=1771047487]
+layout_mode = 2
+text = "Your Bot"
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="Margin/Columns/YourBot/StatsPanel/Content" unique_id=1319520652]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Health: --
+Attack: --
+Speed: --"
+horizontal_alignment = 0
+
+[node name="BotButton" type="Button" parent="Margin/Columns/YourBot" unique_id=749361772]
+custom_minimum_size = Vector2(0, 460)
+layout_mode = 2
+flat = true
+
+[node name="Robot" parent="Margin/Columns/YourBot/BotButton" unique_id=852829311 instance=ExtResource("3_robotf")]
+modulate = Color(0.5, 0.75, 1, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -110.0
+offset_top = -210.0
+offset_right = 110.0
+offset_bottom = 210.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Actions" type="VBoxContainer" parent="Margin/Columns" unique_id=167034703]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="AcceptButton" type="Button" parent="Margin/Columns/Actions" unique_id=561560343]
+custom_minimum_size = Vector2(130, 240)
+layout_mode = 2
+text = "Accept
+Fight"
+
+[node name="DenyButton" type="Button" parent="Margin/Columns/Actions" unique_id=1299315564]
+custom_minimum_size = Vector2(130, 240)
+layout_mode = 2
+theme_type_variation = &"DangerButton"
+text = "Deny
+Fight"
+
+[node name="OpponentBot" type="VBoxContainer" parent="Margin/Columns" unique_id=926091604]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 24
+
+[node name="StatsPanel" type="PanelContainer" parent="Margin/Columns/OpponentBot" unique_id=1982027112]
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Margin/Columns/OpponentBot/StatsPanel" unique_id=1495166287]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Margin/Columns/OpponentBot/StatsPanel/Content" unique_id=1183024604]
+layout_mode = 2
+text = "Opponent"
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="Margin/Columns/OpponentBot/StatsPanel/Content" unique_id=419078991]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Health: --
+Attack: --
+Speed: --"
+horizontal_alignment = 0
+
+[node name="BotButton" type="Button" parent="Margin/Columns/OpponentBot" unique_id=1389934131]
+custom_minimum_size = Vector2(0, 460)
+layout_mode = 2
+flat = true
+
+[node name="Robot" parent="Margin/Columns/OpponentBot/BotButton" unique_id=1942935432 instance=ExtResource("3_robotf")]
+modulate = Color(1, 0.55, 0.5, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -110.0
+offset_top = -210.0
+offset_right = 110.0
+offset_bottom = 210.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BotBreakdownPopup" parent="." unique_id=665126110 instance=ExtResource("4_botbre")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="pressed" from="Margin/Columns/YourBot/BotButton" to="BotBreakdownPopup" method="show"]
+[connection signal="pressed" from="Margin/Columns/OpponentBot/BotButton" to="BotBreakdownPopup" method="show"]
+[connection signal="pressed" from="Margin/Columns/Actions/AcceptButton" to="." method="_on_accept_button_pressed"]
+[connection signal="pressed" from="Margin/Columns/Actions/DenyButton" to="." method="_on_deny_button_pressed"]

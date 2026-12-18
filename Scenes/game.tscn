@@ -3,6 +3,13 @@
 [ext_resource type="Script" uid="uid://cy006uvidc4y" path="res://addons/tube/tube_client.gd" id="1_qxrlw"]
 [ext_resource type="Resource" uid="uid://dfjexb2q84n41" path="res://tube_context.tres" id="2_wrm1d"]
 [ext_resource type="PackedScene" uid="uid://bxog8lcjn3e6b" path="res://Scenes/match_menu.tscn" id="3_wrm1d"]
+[ext_resource type="Script" uid="uid://bwj037738rtwg" path="res://Scripts/networking_handler.gd" id="4_3dryh"]
+[ext_resource type="Script" uid="uid://dcpq0jsaqgte" path="res://Scripts/menu_flow.gd" id="5_flow"]
+[ext_resource type="PackedScene" uid="uid://d582maf15627" path="res://Scenes/pre_fight_menu.tscn" id="6_menu"]
+[ext_resource type="PackedScene" uid="uid://c1tcjfc5tncx" path="res://Scenes/fight_menu.tscn" id="7_menu"]
+[ext_resource type="PackedScene" uid="uid://d55db372y2bn" path="res://Scenes/post_match_menu.tscn" id="8_menu"]
+[ext_resource type="PackedScene" uid="uid://b4ymahvjt3x5" path="res://Scenes/item_transfer_menu.tscn" id="9_menu"]
+[ext_resource type="Script" uid="uid://c4kbsl1dem3nu" path="res://Scripts/keyboard_slide.gd" id="10_kbslide"]
 
 [node name="Game" type="Node2D" unique_id=1076262781]
 
@@ -11,9 +18,38 @@ script = ExtResource("1_qxrlw")
 context = ExtResource("2_wrm1d")
 metadata/_custom_type_script = "uid://cy006uvidc4y"
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1982612539]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1982612539 node_paths=PackedStringArray("post_match_menu", "item_transfer_menu")]
+script = ExtResource("5_flow")
+post_match_menu = NodePath("PostMatchMenu")
+item_transfer_menu = NodePath("ItemTransferMenu")
 
 [node name="MatchMenu" parent="CanvasLayer" unique_id=1970872948 node_paths=PackedStringArray("client") instance=ExtResource("3_wrm1d")]
 size_flags_horizontal = 19
 size_flags_vertical = 19
 client = NodePath("../../TubeClient")
+
+[node name="PreFightMenu" parent="CanvasLayer" unique_id=1894212682 instance=ExtResource("6_menu")]
+visible = false
+
+[node name="FightMenu" parent="CanvasLayer" unique_id=2076810595 instance=ExtResource("7_menu")]
+visible = false
+
+[node name="PostMatchMenu" parent="CanvasLayer" unique_id=2032499143 instance=ExtResource("8_menu")]
+visible = false
+
+[node name="ItemTransferMenu" parent="CanvasLayer" unique_id=217506046 instance=ExtResource("9_menu")]
+visible = false
+
+[node name="Networking Handler" type="Node" parent="." unique_id=631902553]
+script = ExtResource("4_3dryh")
+
+[node name="KeyboardSlide" type="Node" parent="." unique_id=731904514 node_paths=PackedStringArray("layer")]
+script = ExtResource("10_kbslide")
+layer = NodePath("../CanvasLayer")
+
+[connection signal="next_pressed" from="CanvasLayer/MatchMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("PreFightMenu")]]
+[connection signal="fight_accepted" from="CanvasLayer/PreFightMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("FightMenu")]]
+[connection signal="fight_denied" from="CanvasLayer/PreFightMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("MatchMenu")]]
+[connection signal="fight_finished" from="CanvasLayer/FightMenu" to="CanvasLayer" method="show_fight_result"]
+[connection signal="continued" from="CanvasLayer/PostMatchMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("ItemTransferMenu")]]
+[connection signal="continued" from="CanvasLayer/ItemTransferMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("MatchMenu")]]

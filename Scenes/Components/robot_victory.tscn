@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://btvkpows3d3y"]
+
+[ext_resource type="PackedScene" uid="uid://bvnjrtw3iy6s" path="res://Scenes/Components/robot_figure.tscn" id="1_robotf"]
+
+[node name="RobotVictory" unique_id=645406115 instance=ExtResource("1_robotf")]
+
+[node name="LeftArm" parent="Art"]
+rotation = 2.75
+
+[node name="RightArm" parent="Art"]
+rotation = -2.75
