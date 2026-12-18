@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://dej8guifjv82" path="res://Scenes/Components/bot_breakdown_popup.tscn" id="4_botbre"]
 
 [node name="PreFightMenu" type="Control" unique_id=397350393]
-script = ExtResource("2_prefig")
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,6 +13,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_menuth")
+script = ExtResource("2_prefig")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1357827685]
 layout_mode = 1
@@ -64,7 +64,6 @@ theme_override_font_sizes/font_size = 24
 text = "Health: --
 Attack: --
 Speed: --"
-horizontal_alignment = 0
 
 [node name="BotButton" type="Button" parent="Margin/Columns/YourBot" unique_id=749361772]
 custom_minimum_size = Vector2(0, 460)
@@ -126,7 +125,6 @@ theme_override_font_sizes/font_size = 24
 text = "Health: --
 Attack: --
 Speed: --"
-horizontal_alignment = 0
 
 [node name="BotButton" type="Button" parent="Margin/Columns/OpponentBot" unique_id=1389934131]
 custom_minimum_size = Vector2(0, 460)
@@ -151,13 +149,8 @@ grow_vertical = 2
 [node name="BotBreakdownPopup" parent="." unique_id=665126110 instance=ExtResource("4_botbre")]
 visible = false
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [connection signal="pressed" from="Margin/Columns/YourBot/BotButton" to="BotBreakdownPopup" method="show"]
-[connection signal="pressed" from="Margin/Columns/OpponentBot/BotButton" to="BotBreakdownPopup" method="show"]
 [connection signal="pressed" from="Margin/Columns/Actions/AcceptButton" to="." method="_on_accept_button_pressed"]
 [connection signal="pressed" from="Margin/Columns/Actions/DenyButton" to="." method="_on_deny_button_pressed"]
+[connection signal="pressed" from="Margin/Columns/OpponentBot/BotButton" to="BotBreakdownPopup" method="show"]

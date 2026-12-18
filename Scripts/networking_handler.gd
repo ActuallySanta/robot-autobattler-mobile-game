@@ -32,4 +32,5 @@ func join_session_as_host(_peer_id: int):
 @rpc("any_peer", "call_remote","reliable")
 func get_opponent_robot(_robot_dict: Dictionary[String,String])-> Robot:
 	GameManager.opponent_bot = Robot.robot_from_dict(_robot_dict)
+	print("RECIEVED BOT: " + GameManager.opponent_bot.name)
 	return null
