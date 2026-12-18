@@ -86,12 +86,6 @@ offset_bottom = 210.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Hint" type="Label" parent="Margin/Columns/YourBot" unique_id=1738900033]
-layout_mode = 2
-theme_type_variation = &"HintLabel"
-text = "Tap bot for breakdown"
-horizontal_alignment = 1
-
 [node name="Actions" type="VBoxContainer" parent="Margin/Columns" unique_id=167034703]
 layout_mode = 2
 theme_override_constants/separation = 24
@@ -153,12 +147,6 @@ offset_right = 110.0
 offset_bottom = 210.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Hint" type="Label" parent="Margin/Columns/OpponentBot" unique_id=619468813]
-layout_mode = 2
-theme_type_variation = &"HintLabel"
-text = "Tap bot for breakdown"
-horizontal_alignment = 1
 
 [node name="BotBreakdownPopup" parent="." unique_id=665126110 instance=ExtResource("4_botbre")]
 visible = false

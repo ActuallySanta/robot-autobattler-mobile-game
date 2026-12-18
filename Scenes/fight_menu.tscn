@@ -66,12 +66,6 @@ Opponent bot attacks.
 Your bot takes damage."
 horizontal_alignment = 0
 
-[node name="Hint" type="Label" parent="Margin/Content/BattleLogPanel/Content" unique_id=1702957276]
-layout_mode = 2
-theme_type_variation = &"HintLabel"
-text = "Placeholder: tap the log to win the fight"
-horizontal_alignment = 1
-
 [node name="WinTapArea" type="Button" parent="Margin/Content/BattleLogPanel" unique_id=512694673]
 layout_mode = 2
 flat = true

@@ -1,19 +1,32 @@
 extends CanvasLayer
 class_name MenuFlow
-## Switches between the menus that are children of this layer.
-## Which menu leads where is set by the signal connections in game.tscn.
+## Shows one menu at a time. The menus are the children of this layer.
+##
+## From your code:
+##     menu_flow.show_menu(^"FightMenu")     # open any menu by its node name
+##     menu_flow.show_fight_result(true)     # go to Post Match as a win
+##
+## Which button leads where is set by the signal connections in game.tscn.
 
+#region For your code
+
+## Screen shown after a fight.
 @export var post_match_menu: ResultMenu
+## Screen shown after Post Match.
 @export var item_transfer_menu: ResultMenu
 
 
+## Shows the menu at [param menu_path] (relative to this node) and hides the rest.
 func show_menu(menu_path: NodePath) -> void:
-	var target := get_node(menu_path)
+	var menu_to_show := get_node(menu_path)
 	for menu: Control in get_children():
-		menu.visible = menu == target
+		menu.visible = menu == menu_to_show
 
 
-func _on_fight_finished(player_won: bool) -> void:
+## Sets both result screens to their win or lose version, then opens Post Match.
+func show_fight_result(player_won: bool) -> void:
 	post_match_menu.show_result(player_won)
 	item_transfer_menu.show_result(player_won)
 	show_menu(get_path_to(post_match_menu))
+
+#endregion

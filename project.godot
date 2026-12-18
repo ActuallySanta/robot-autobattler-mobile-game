@@ -43,6 +43,7 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 [rendering]
 
+environment/defaults/default_clear_color=Color(0.09, 0.11, 0.15, 1)
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"

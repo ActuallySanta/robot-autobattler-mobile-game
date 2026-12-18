@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://c1tcjfc5tncx" path="res://Scenes/fight_menu.tscn" id="7_menu"]
 [ext_resource type="PackedScene" uid="uid://d55db372y2bn" path="res://Scenes/post_match_menu.tscn" id="8_menu"]
 [ext_resource type="PackedScene" uid="uid://b4ymahvjt3x5" path="res://Scenes/item_transfer_menu.tscn" id="9_menu"]
+[ext_resource type="Script" uid="uid://c4kbsl1dem3nu" path="res://Scripts/keyboard_slide.gd" id="10_kbslide"]
 
 [node name="Game" type="Node2D" unique_id=1076262781]
 
@@ -42,9 +43,13 @@ visible = false
 [node name="Networking Handler" type="Node" parent="." unique_id=631902553]
 script = ExtResource("4_3dryh")
 
+[node name="KeyboardSlide" type="Node" parent="." unique_id=731904514 node_paths=PackedStringArray("layer")]
+script = ExtResource("10_kbslide")
+layer = NodePath("../CanvasLayer")
+
 [connection signal="next_pressed" from="CanvasLayer/MatchMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("PreFightMenu")]]
 [connection signal="fight_accepted" from="CanvasLayer/PreFightMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("FightMenu")]]
 [connection signal="fight_denied" from="CanvasLayer/PreFightMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("MatchMenu")]]
-[connection signal="fight_finished" from="CanvasLayer/FightMenu" to="CanvasLayer" method="_on_fight_finished"]
+[connection signal="fight_finished" from="CanvasLayer/FightMenu" to="CanvasLayer" method="show_fight_result"]
 [connection signal="continued" from="CanvasLayer/PostMatchMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("ItemTransferMenu")]]
 [connection signal="continued" from="CanvasLayer/ItemTransferMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("MatchMenu")]]

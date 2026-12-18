@@ -1,5 +1,6 @@
 extends Control
 
+## For your code: the player pressed Next. Placeholder until a real connection moves on.
 signal next_pressed
 
 @export var client : TubeClient
