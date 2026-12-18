@@ -13,6 +13,11 @@
 
 [node name="Game" type="Node2D" unique_id=1076262781]
 
+[node name="Networking Handler" type="Node" parent="." unique_id=631902553 node_paths=PackedStringArray("client", "flow")]
+script = ExtResource("4_3dryh")
+client = NodePath("../TubeClient")
+flow = NodePath("../CanvasLayer")
+
 [node name="TubeClient" type="Node" parent="." unique_id=2105388465]
 script = ExtResource("1_qxrlw")
 context = ExtResource("2_wrm1d")
@@ -39,9 +44,6 @@ visible = false
 
 [node name="ItemTransferMenu" parent="CanvasLayer" unique_id=217506046 instance=ExtResource("9_menu")]
 visible = false
-
-[node name="Networking Handler" type="Node" parent="." unique_id=631902553]
-script = ExtResource("4_3dryh")
 
 [node name="KeyboardSlide" type="Node" parent="." unique_id=731904514 node_paths=PackedStringArray("layer")]
 script = ExtResource("10_kbslide")
