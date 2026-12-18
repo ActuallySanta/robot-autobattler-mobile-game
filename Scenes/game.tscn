@@ -51,6 +51,7 @@ layer = NodePath("../CanvasLayer")
 
 [connection signal="next_pressed" from="CanvasLayer/MatchMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("PreFightMenu")]]
 [connection signal="fight_accepted" from="CanvasLayer/PreFightMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("FightMenu")]]
+[connection signal="fight_denied" from="CanvasLayer/PreFightMenu" to="Networking Handler" method="_on_pre_fight_menu_fight_denied"]
 [connection signal="fight_denied" from="CanvasLayer/PreFightMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("MatchMenu")]]
 [connection signal="fight_finished" from="CanvasLayer/FightMenu" to="CanvasLayer" method="show_fight_result"]
 [connection signal="continued" from="CanvasLayer/PostMatchMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("ItemTransferMenu")]]
