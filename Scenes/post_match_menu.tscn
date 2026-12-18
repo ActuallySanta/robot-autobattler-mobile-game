@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://d55db372y2bn"]
+
+[ext_resource type="Theme" uid="uid://d060ni3uxl0t" path="res://Themes/menu_theme.tres" id="1_menuth"]
+[ext_resource type="Script" uid="uid://cwkydny6p17p" path="res://Scripts/result_menu.gd" id="2_result"]
+[ext_resource type="PackedScene" uid="uid://btvkpows3d3y" path="res://Scenes/Components/robot_victory.tscn" id="3_robotv"]
+
+[node name="PostMatchMenu" type="Control" unique_id=15413050 node_paths=PackedStringArray("win_nodes", "lose_nodes")]
+script = ExtResource("2_result")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_menuth")
+win_nodes = [NodePath("Margin/Content/HeaderPanel/WinHeader"), NodePath("Margin/Content/WinnerSlot/YourBot")]
+lose_nodes = [NodePath("Margin/Content/HeaderPanel/LoseHeader"), NodePath("Margin/Content/WinnerSlot/OpponentBot")]
+
+[node name="Background" type="ColorRect" parent="." unique_id=2057267660]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09, 0.11, 0.15, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=2066428250]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 48
+
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=2002989868]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="HeaderPanel" type="PanelContainer" parent="Margin/Content" unique_id=648686876]
+custom_minimum_size = Vector2(520, 120)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="WinHeader" type="Label" parent="Margin/Content/HeaderPanel" unique_id=45116351]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "You Win!"
+horizontal_alignment = 1
+
+[node name="LoseHeader" type="Label" parent="Margin/Content/HeaderPanel" unique_id=288148229]
+layout_mode = 2
+visible = false
+theme_type_variation = &"HeaderLabel"
+text = "You Lose!"
+horizontal_alignment = 1
+
+[node name="WinnerSlot" type="CenterContainer" parent="Margin/Content" unique_id=806244487]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="YourBot" parent="Margin/Content/WinnerSlot" unique_id=525880424 instance=ExtResource("3_robotv")]
+modulate = Color(0.5, 0.75, 1, 1)
+layout_mode = 2
+
+[node name="OpponentBot" parent="Margin/Content/WinnerSlot" unique_id=11138104 instance=ExtResource("3_robotv")]
+visible = false
+modulate = Color(1, 0.55, 0.5, 1)
+layout_mode = 2
+
+[node name="StatsPanel" type="PanelContainer" parent="Margin/Content" unique_id=1638233897]
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Margin/Content/StatsPanel" unique_id=147629203]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Margin/Content/StatsPanel/Content" unique_id=486614864]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Match Stats"
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="Margin/Content/StatsPanel/Content" unique_id=1422848151]
+layout_mode = 2
+text = "Damage dealt: --
+Damage taken: --
+Fight time: --"
+horizontal_alignment = 0
+
+[node name="ContinueButton" type="Button" parent="Margin/Content" unique_id=1507991519]
+custom_minimum_size = Vector2(300, 88)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Continue"
+
+[connection signal="pressed" from="Margin/Content/ContinueButton" to="." method="_on_continue_button_pressed"]

@@ -1,0 +1,175 @@
+[gd_scene format=3 uid="uid://bvnjrtw3iy6s"]
+
+[ext_resource type="Script" uid="uid://rgym63il5na3" path="res://addons/primitives2d/rectangle2d.gd" id="1_rectan"]
+[ext_resource type="Script" uid="uid://janx81rynq1p" path="res://addons/primitives2d/circle2d.gd" id="2_circle"]
+[ext_resource type="Script" uid="uid://d0khfo6k52x20" path="res://addons/primitives2d/arc2d.gd" id="3_arc2d"]
+
+[node name="RobotFigure" type="Control" unique_id=1017940551]
+custom_minimum_size = Vector2(220, 420)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 220.0
+offset_bottom = 420.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Art" type="Node2D" parent="." unique_id=951474400]
+position = Vector2(110, 0)
+
+[node name="Antenna" type="Node2D" parent="Art" unique_id=216301090]
+script = ExtResource("1_rectan")
+position = Vector2(0, 22)
+color = Color(0.62, 0.67, 0.74, 1)
+size = Vector2(6, 30)
+centered = true
+
+[node name="AntennaTip" type="Node2D" parent="Art" unique_id=1777223151]
+script = ExtResource("2_circle")
+position = Vector2(0, 10)
+color = Color(0.85, 0.88, 0.92, 1)
+radius = 9.0
+filled = true
+antialiased = true
+
+[node name="LeftArm" type="Node2D" parent="Art" unique_id=1911576302]
+position = Vector2(-68, 146)
+
+[node name="Limb" type="Node2D" parent="Art/LeftArm" unique_id=1808790212]
+script = ExtResource("1_rectan")
+position = Vector2(0, 55)
+color = Color(0.62, 0.67, 0.74, 1)
+size = Vector2(24, 110)
+centered = true
+
+[node name="Shoulder" type="Node2D" parent="Art/LeftArm" unique_id=1445181521]
+script = ExtResource("2_circle")
+position = Vector2(0, 0)
+color = Color(0.85, 0.88, 0.92, 1)
+radius = 20.0
+filled = true
+antialiased = true
+
+[node name="Hand" type="Node2D" parent="Art/LeftArm" unique_id=1716442492]
+script = ExtResource("2_circle")
+position = Vector2(0, 116)
+color = Color(0.85, 0.88, 0.92, 1)
+radius = 17.0
+filled = true
+antialiased = true
+
+[node name="LeftLeg" type="Node2D" parent="Art" unique_id=923343411]
+script = ExtResource("1_rectan")
+position = Vector2(-26, 325)
+color = Color(0.62, 0.67, 0.74, 1)
+size = Vector2(30, 120)
+centered = true
+
+[node name="LeftFoot" type="Node2D" parent="Art" unique_id=1179448304]
+script = ExtResource("1_rectan")
+position = Vector2(-32, 394)
+color = Color(0.85, 0.88, 0.92, 1)
+size = Vector2(52, 24)
+centered = true
+
+[node name="RightArm" type="Node2D" parent="Art" unique_id=1641743374]
+position = Vector2(68, 146)
+
+[node name="Limb" type="Node2D" parent="Art/RightArm" unique_id=607999477]
+script = ExtResource("1_rectan")
+position = Vector2(0, 55)
+color = Color(0.62, 0.67, 0.74, 1)
+size = Vector2(24, 110)
+centered = true
+
+[node name="Shoulder" type="Node2D" parent="Art/RightArm" unique_id=1663279887]
+script = ExtResource("2_circle")
+position = Vector2(0, 0)
+color = Color(0.85, 0.88, 0.92, 1)
+radius = 20.0
+filled = true
+antialiased = true
+
+[node name="Hand" type="Node2D" parent="Art/RightArm" unique_id=368770039]
+script = ExtResource("2_circle")
+position = Vector2(0, 116)
+color = Color(0.85, 0.88, 0.92, 1)
+radius = 17.0
+filled = true
+antialiased = true
+
+[node name="RightLeg" type="Node2D" parent="Art" unique_id=828839354]
+script = ExtResource("1_rectan")
+position = Vector2(26, 325)
+color = Color(0.62, 0.67, 0.74, 1)
+size = Vector2(30, 120)
+centered = true
+
+[node name="RightFoot" type="Node2D" parent="Art" unique_id=1213943779]
+script = ExtResource("1_rectan")
+position = Vector2(32, 394)
+color = Color(0.85, 0.88, 0.92, 1)
+size = Vector2(52, 24)
+centered = true
+
+[node name="Torso" type="Node2D" parent="Art" unique_id=493412357]
+script = ExtResource("1_rectan")
+position = Vector2(0, 200)
+color = Color(0.85, 0.88, 0.92, 1)
+size = Vector2(106, 140)
+centered = true
+
+[node name="ChestPlate" type="Node2D" parent="Art" unique_id=1050150808]
+script = ExtResource("1_rectan")
+position = Vector2(0, 185)
+color = Color(0.2, 0.23, 0.28, 1)
+size = Vector2(66, 54)
+centered = true
+
+[node name="Core" type="Node2D" parent="Art" unique_id=304346644]
+script = ExtResource("2_circle")
+position = Vector2(0, 185)
+color = Color(0.85, 0.88, 0.92, 1)
+radius = 15.0
+filled = true
+antialiased = true
+
+[node name="Neck" type="Node2D" parent="Art" unique_id=652792288]
+script = ExtResource("1_rectan")
+position = Vector2(0, 122)
+color = Color(0.62, 0.67, 0.74, 1)
+size = Vector2(26, 20)
+centered = true
+
+[node name="Head" type="Node2D" parent="Art" unique_id=307611998]
+script = ExtResource("2_circle")
+position = Vector2(0, 74)
+color = Color(0.85, 0.88, 0.92, 1)
+radius = 42.0
+filled = true
+antialiased = true
+
+[node name="LeftEye" type="Node2D" parent="Art" unique_id=100175714]
+script = ExtResource("2_circle")
+position = Vector2(-16, 70)
+color = Color(0.2, 0.23, 0.28, 1)
+radius = 8.0
+filled = true
+antialiased = true
+
+[node name="RightEye" type="Node2D" parent="Art" unique_id=28330677]
+script = ExtResource("2_circle")
+position = Vector2(16, 70)
+color = Color(0.2, 0.23, 0.28, 1)
+radius = 8.0
+filled = true
+antialiased = true
+
+[node name="Mouth" type="Node2D" parent="Art" unique_id=139739024]
+script = ExtResource("3_arc2d")
+position = Vector2(0, 78)
+color = Color(0.2, 0.23, 0.28, 1)
+radius = 18.0
+start_degrees = 30.0
+end_degrees = 150.0
+line_width = 4.0

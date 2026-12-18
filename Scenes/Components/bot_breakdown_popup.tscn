@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dej8guifjv82"]
+
+[ext_resource type="Theme" uid="uid://d060ni3uxl0t" path="res://Themes/menu_theme.tres" id="1_menuth"]
+
+[node name="BotBreakdownPopup" type="ColorRect" unique_id=1277492462]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_menuth")
+color = Color(0, 0, 0, 0.7)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=862488302]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=546255604]
+custom_minimum_size = Vector2(580, 0)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Center/Panel" unique_id=957701717]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Center/Panel/Content" unique_id=1188424275]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Bot Breakdown"
+horizontal_alignment = 1
+
+[node name="Parts" type="Label" parent="Center/Panel/Content" unique_id=1583079375]
+layout_mode = 2
+text = "Head: placeholder
+Torso: placeholder
+Left arm: placeholder
+Right arm: placeholder
+Legs: placeholder"
+horizontal_alignment = 0
+
+[node name="CloseButton" type="Button" parent="Center/Panel/Content" unique_id=2124428357]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+text = "Close"
+
+[connection signal="pressed" from="Center/Panel/Content/CloseButton" to="." method="hide"]

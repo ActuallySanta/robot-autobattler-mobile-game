@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://c1tcjfc5tncx"]
+
+[ext_resource type="Theme" uid="uid://d060ni3uxl0t" path="res://Themes/menu_theme.tres" id="1_menuth"]
+[ext_resource type="Script" uid="uid://cijoi8qokef7" path="res://Scripts/fight_menu.gd" id="2_fightm"]
+[ext_resource type="PackedScene" uid="uid://dej8guifjv82" path="res://Scenes/Components/bot_breakdown_popup.tscn" id="3_botbre"]
+
+[node name="FightMenu" type="Control" unique_id=1151046448]
+script = ExtResource("2_fightm")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_menuth")
+
+[node name="Background" type="ColorRect" parent="." unique_id=741364417]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09, 0.11, 0.15, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=701763031]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 48
+
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=307513585]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="BattleLogPanel" type="PanelContainer" parent="Margin/Content" unique_id=1295703951]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Content" type="VBoxContainer" parent="Margin/Content/BattleLogPanel" unique_id=416649062]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Margin/Content/BattleLogPanel/Content" unique_id=352405852]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Battle Log"
+horizontal_alignment = 1
+
+[node name="Log" type="Label" parent="Margin/Content/BattleLogPanel/Content" unique_id=635501477]
+layout_mode = 2
+size_flags_vertical = 3
+autowrap_mode = 2
+text = "Your bot enters the arena.
+Opponent bot enters the arena.
+Your bot attacks.
+Opponent bot blocks.
+Opponent bot attacks.
+Your bot takes damage."
+horizontal_alignment = 0
+
+[node name="Hint" type="Label" parent="Margin/Content/BattleLogPanel/Content" unique_id=1702957276]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "Placeholder: tap the log to win the fight"
+horizontal_alignment = 1
+
+[node name="WinTapArea" type="Button" parent="Margin/Content/BattleLogPanel" unique_id=512694673]
+layout_mode = 2
+flat = true
+
+[node name="Actions" type="HBoxContainer" parent="Margin/Content" unique_id=1964300274]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="SurrenderButton" type="Button" parent="Margin/Content/Actions" unique_id=784874405]
+custom_minimum_size = Vector2(200, 120)
+layout_mode = 2
+theme_type_variation = &"DangerButton"
+text = "Surrender"
+
+[node name="InfoButton" type="Button" parent="Margin/Content/Actions" unique_id=82791530]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Info"
+
+[node name="BotBreakdownPopup" parent="." unique_id=1172939498 instance=ExtResource("3_botbre")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="pressed" from="Margin/Content/BattleLogPanel/WinTapArea" to="." method="finish_fight" binds= [true]]
+[connection signal="pressed" from="Margin/Content/Actions/SurrenderButton" to="." method="finish_fight" binds= [false]]
+[connection signal="pressed" from="Margin/Content/Actions/InfoButton" to="BotBreakdownPopup" method="show"]

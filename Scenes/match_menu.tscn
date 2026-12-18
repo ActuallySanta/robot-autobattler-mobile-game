@@ -1,24 +1,19 @@
 [gd_scene format=3 uid="uid://bxog8lcjn3e6b"]
 
-[ext_resource type="Script" uid="uid://bqayqice80gy8" path="res://Scripts/match_menu.gd" id="1_ub3cq"]
+[ext_resource type="Theme" uid="uid://d060ni3uxl0t" path="res://Themes/menu_theme.tres" id="1_menuth"]
+[ext_resource type="Script" uid="uid://bqayqice80gy8" path="res://Scripts/match_menu.gd" id="2_matchm"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_popup"]
-bg_color = Color(0.16, 0.19, 0.25, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[node name="MatchMenu" type="Control" unique_id=1970872948]
+[node name="MatchMenu" type="Control" unique_id=38479818]
+script = ExtResource("2_matchm")
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_ub3cq")
+theme = ExtResource("1_menuth")
 
-[node name="Background" type="ColorRect" parent="." unique_id=342308162]
+[node name="Background" type="ColorRect" parent="." unique_id=970305893]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,106 +23,89 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.09, 0.11, 0.15, 1)
 
-[node name="Center" type="CenterContainer" parent="." unique_id=1808837071]
+[node name="Margin" type="MarginContainer" parent="." unique_id=25582162]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 48
 
-[node name="Menu" type="VBoxContainer" parent="Center" unique_id=260348697]
-custom_minimum_size = Vector2(420, 0)
+[node name="Menu" type="VBoxContainer" parent="Margin" unique_id=449360102]
+custom_minimum_size = Vector2(480, 0)
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_constants/separation = 20
 
-[node name="Title" type="Label" parent="Center/Menu" unique_id=408961356]
+[node name="Title" type="Label" parent="Margin/Menu" unique_id=90015275]
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
+theme_type_variation = &"HeaderLabel"
 text = "Find a Match"
 horizontal_alignment = 1
 
-[node name="HostButton" type="Button" parent="Center/Menu" unique_id=1381967232]
+[node name="StatusLabel" type="Label" parent="Margin/Menu" unique_id=1887903501]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+autowrap_mode = 2
+text = "Join status"
+horizontal_alignment = 1
+
+[node name="HostButton" type="Button" parent="Margin/Menu" unique_id=886492633]
 custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
 text = "Host Match"
 
-[node name="JoinButton" type="Button" parent="Center/Menu" unique_id=1846123862]
+[node name="JoinButton" type="Button" parent="Margin/Menu" unique_id=762276881]
 custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
 text = "Join Match"
 
-[node name="JoinCodeSlot" type="MarginContainer" parent="Center/Menu" unique_id=1246569289]
-custom_minimum_size = Vector2(0, 150)
+[node name="CodeWindow" type="PanelContainer" parent="Margin/Menu" unique_id=615300963]
+custom_minimum_size = Vector2(0, 270)
 layout_mode = 2
 
-[node name="JoinCodePanel" type="PanelContainer" parent="Center/Menu/JoinCodeSlot" unique_id=1710882068]
+[node name="Hint" type="Label" parent="Margin/Menu/CodeWindow" unique_id=2112104121]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"HintLabel"
+text = "Host a match to get a code,
+or join one with a code."
+horizontal_alignment = 1
+
+[node name="HostContent" type="VBoxContainer" parent="Margin/Menu/CodeWindow" unique_id=606079057]
 visible = false
-layout_mode = 2
-
-[node name="Content" type="VBoxContainer" parent="Center/Menu/JoinCodeSlot/JoinCodePanel" unique_id=1864695475]
 layout_mode = 2
 alignment = 1
 
-[node name="Caption" type="Label" parent="Center/Menu/JoinCodeSlot/JoinCodePanel/Content" unique_id=904272822]
+[node name="Caption" type="Label" parent="Margin/Menu/CodeWindow/HostContent" unique_id=1403856885]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
 text = "Your join code"
 horizontal_alignment = 1
 
-[node name="JoinCodeLabel" type="Label" parent="Center/Menu/JoinCodeSlot/JoinCodePanel/Content" unique_id=980197478]
-unique_name_in_owner = true
+[node name="JoinCodeLabel" type="Label" parent="Margin/Menu/CodeWindow/HostContent" unique_id=530137151]
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
+unique_name_in_owner = true
+theme_type_variation = &"HeaderLabel"
 text = "-----"
 horizontal_alignment = 1
 
-[node name="PopupLayer" type="CanvasLayer" parent="."]
-
-[node name="JoinPopup" type="ColorRect" parent="PopupLayer"]
-unique_name_in_owner = true
+[node name="JoinContent" type="VBoxContainer" parent="Margin/Menu/CodeWindow" unique_id=177153268]
 visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.7)
-
-[node name="Panel" type="PanelContainer" parent="PopupLayer/JoinPopup"]
-custom_minimum_size = Vector2(480, 0)
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -240.0
-offset_top = 24.0
-offset_right = 240.0
-offset_bottom = 24.0
-grow_horizontal = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
-
-[node name="Margin" type="MarginContainer" parent="PopupLayer/JoinPopup/Panel"]
-layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
-
-[node name="Content" type="VBoxContainer" parent="PopupLayer/JoinPopup/Panel/Margin"]
 layout_mode = 2
 theme_override_constants/separation = 16
+alignment = 1
 
-[node name="Caption" type="Label" parent="PopupLayer/JoinPopup/Panel/Margin/Content"]
+[node name="Caption" type="Label" parent="Margin/Menu/CodeWindow/JoinContent" unique_id=262601103]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
 text = "Enter the join code"
 horizontal_alignment = 1
 
-[node name="JoinCodeEdit" type="LineEdit" parent="PopupLayer/JoinPopup/Panel/Margin/Content"]
+[node name="JoinCodeEdit" type="LineEdit" parent="Margin/Menu/CodeWindow/JoinContent" unique_id=1075380286]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
@@ -136,35 +114,29 @@ placeholder_text = "Code"
 alignment = 1
 max_length = 5
 
-[node name="JoinStatusLabel" type="Label" parent="PopupLayer/JoinPopup/Panel/Margin/Content"]
+[node name="JoinSessionButton" type="Button" parent="Margin/Menu/CodeWindow/JoinContent" unique_id=933529108]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 32)
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Join status"
-horizontal_alignment = 1
-
-[node name="Buttons" type="HBoxContainer" parent="PopupLayer/JoinPopup/Panel/Margin/Content"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="CancelButton" type="Button" parent="PopupLayer/JoinPopup/Panel/Margin/Content/Buttons"]
-custom_minimum_size = Vector2(0, 72)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 28
-text = "Cancel"
-
-[node name="JoinSessionButton" type="Button" parent="PopupLayer/JoinPopup/Panel/Margin/Content/Buttons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 72)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 28
 text = "Join"
 
-[connection signal="pressed" from="Center/Menu/HostButton" to="." method="_on_host_button_pressed"]
-[connection signal="pressed" from="Center/Menu/HostButton" to="Center/Menu/JoinCodeSlot/JoinCodePanel" method="show"]
-[connection signal="pressed" from="Center/Menu/JoinButton" to="PopupLayer/JoinPopup" method="show"]
-[connection signal="pressed" from="Center/Menu/JoinButton" to="PopupLayer/JoinPopup/Panel/Margin/Content/JoinCodeEdit" method="grab_focus"]
-[connection signal="pressed" from="PopupLayer/JoinPopup/Panel/Margin/Content/Buttons/CancelButton" to="PopupLayer/JoinPopup" method="hide"]
+[node name="Spacer" type="Control" parent="Margin/Menu" unique_id=1122534113]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="NextButton" type="Button" parent="Margin/Menu" unique_id=94793956]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+text = "Next (placeholder)"
+
+[connection signal="pressed" from="Margin/Menu/HostButton" to="." method="_on_host_button_pressed"]
+[connection signal="pressed" from="Margin/Menu/HostButton" to="Margin/Menu/CodeWindow/Hint" method="hide"]
+[connection signal="pressed" from="Margin/Menu/HostButton" to="Margin/Menu/CodeWindow/JoinContent" method="hide"]
+[connection signal="pressed" from="Margin/Menu/HostButton" to="Margin/Menu/CodeWindow/HostContent" method="show"]
+[connection signal="pressed" from="Margin/Menu/JoinButton" to="Margin/Menu/CodeWindow/Hint" method="hide"]
+[connection signal="pressed" from="Margin/Menu/JoinButton" to="Margin/Menu/CodeWindow/HostContent" method="hide"]
+[connection signal="pressed" from="Margin/Menu/JoinButton" to="Margin/Menu/CodeWindow/JoinContent" method="show"]
+[connection signal="pressed" from="Margin/Menu/JoinButton" to="Margin/Menu/CodeWindow/JoinContent/JoinCodeEdit" method="grab_focus"]
+[connection signal="pressed" from="Margin/Menu/CodeWindow/JoinContent/JoinSessionButton" to="." method="_on_join_session_button_pressed"]
+[connection signal="pressed" from="Margin/Menu/NextButton" to="." method="_on_next_button_pressed"]
