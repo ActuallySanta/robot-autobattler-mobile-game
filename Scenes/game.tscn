@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dfxfknwpk05ku"]
+
+[ext_resource type="Script" uid="uid://cy006uvidc4y" path="res://addons/tube/tube_client.gd" id="1_qxrlw"]
+[ext_resource type="Resource" uid="uid://dfjexb2q84n41" path="res://tube_context.tres" id="2_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://bxog8lcjn3e6b" path="res://Scenes/match_menu.tscn" id="3_wrm1d"]
+
+[node name="Game" type="Node2D" unique_id=1076262781]
+
+[node name="TubeClient" type="Node" parent="." unique_id=2105388465]
+script = ExtResource("1_qxrlw")
+context = ExtResource("2_wrm1d")
+metadata/_custom_type_script = "uid://cy006uvidc4y"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1982612539]
+
+[node name="MatchMenu" parent="CanvasLayer" unique_id=1970872948 node_paths=PackedStringArray("client") instance=ExtResource("3_wrm1d")]
+size_flags_horizontal = 19
+size_flags_vertical = 19
+client = NodePath("../../TubeClient")

@@ -161,7 +161,7 @@ To use it, add the scene located at `/addons/tube/tube_inspector.tscn` to your p
 > Some features, such as latency display and chat, are only available if `TubeInspector` is part of the `MultiplayerAPI` scene tree.
 
 <p align="middle">
-    <img src="https://raw.githubusercontent.com/jonandrewdavis/tube/refs/heads/main/screenshots/inspector2.png" alt="Tube inspector" align="center" width="32%"/><img src="https://raw.githubusercontent.com/jonandrewdavis/tube/b47f12c37505baa57a5c89281d6d2fd9263c3cd4/screenshots/inspector.png" alt="Tube inspector" align="center" width="32%"/>
+	<img src="https://raw.githubusercontent.com/jonandrewdavis/tube/refs/heads/main/screenshots/inspector2.png" alt="Tube inspector" align="center" width="32%"/><img src="https://raw.githubusercontent.com/jonandrewdavis/tube/b47f12c37505baa57a5c89281d6d2fd9263c3cd4/screenshots/inspector.png" alt="Tube inspector" align="center" width="32%"/>
 </p>
 
 #### Major known issues
