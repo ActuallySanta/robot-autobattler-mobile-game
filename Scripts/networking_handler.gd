@@ -3,6 +3,8 @@ class_name NetworkingHandler
 
 @export var client : TubeClient
 @export var flow : MenuFlow
+
+signal entry_recieved(entry_text: String)
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	client.peer_connected.connect(join_session_as_host)
@@ -33,9 +35,16 @@ func get_opponent_robot(_robot_dict: Dictionary[String,String]):
 	print("RECIEVED BOT: " + GameManager.opponent_bot.name)
 	flow.show_menu("PreFightMenu")
 
+@rpc("authority","call_local","reliable")
+func get_action_entry(_entry_text : String):
+	entry_recieved.emit(_entry_text)
+	pass
 
 func _on_pre_fight_menu_fight_denied() -> void:
 	client.leave_session()
+
+func _on_fight_menu_round_complete(entry_text:String) -> void:
+	get_action_entry.rpc(entry_text)
 
 func return_to_match_menu(_id : int):
 	#Re allow new connections if the last player left
