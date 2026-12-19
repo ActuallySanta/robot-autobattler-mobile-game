@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameManager="*uid://cqwefn0plooa2"
+ItemDropManager="*uid://cweksupn3drtl"
 
 [display]
 
