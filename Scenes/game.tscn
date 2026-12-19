@@ -49,12 +49,16 @@ visible = false
 script = ExtResource("10_kbslide")
 layer = NodePath("../CanvasLayer")
 
+[connection signal="both_players_accepted" from="Networking Handler" to="CanvasLayer" method="show_menu" binds= [NodePath("FightMenu")]]
 [connection signal="entry_recieved" from="Networking Handler" to="CanvasLayer/FightMenu" method="_on_networking_handler_entry_recieved"]
+[connection signal="fight_result_received" from="Networking Handler" to="CanvasLayer/FightMenu" method="_on_networking_handler_fight_result_received"]
+[connection signal="opponent_accepted" from="Networking Handler" to="CanvasLayer/PreFightMenu" method="show_opponent_accepted"]
 [connection signal="next_pressed" from="CanvasLayer/MatchMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("PreFightMenu")]]
-[connection signal="fight_accepted" from="CanvasLayer/PreFightMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("FightMenu")]]
+[connection signal="fight_accepted" from="CanvasLayer/PreFightMenu" to="Networking Handler" method="_on_pre_fight_menu_fight_accepted"]
 [connection signal="fight_denied" from="CanvasLayer/PreFightMenu" to="Networking Handler" method="_on_pre_fight_menu_fight_denied"]
 [connection signal="fight_denied" from="CanvasLayer/PreFightMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("MatchMenu")]]
 [connection signal="fight_finished" from="CanvasLayer/FightMenu" to="CanvasLayer" method="show_fight_result"]
+[connection signal="finish_requested" from="CanvasLayer/FightMenu" to="Networking Handler" method="_on_fight_menu_finish_requested"]
 [connection signal="round_complete" from="CanvasLayer/FightMenu" to="Networking Handler" method="_on_fight_menu_round_complete"]
 [connection signal="continued" from="CanvasLayer/PostMatchMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("ItemTransferMenu")]]
 [connection signal="continued" from="CanvasLayer/ItemTransferMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("MatchMenu")]]

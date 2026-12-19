@@ -146,6 +146,26 @@ offset_bottom = 210.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="OpponentAcceptedLabel" type="Label" parent="Margin" unique_id=731188204]
+visible = false
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.55, 0.95, 0.6, 1)
+theme_override_font_sizes/font_size = 32
+text = "Your opponent accepted the fight! Accept to start."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="WaitingLabel" type="Label" parent="Margin" unique_id=1640227391]
+visible = false
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(1, 0.85, 0.45, 1)
+theme_override_font_sizes/font_size = 32
+text = "Fight accepted. Waiting for your opponent..."
+horizontal_alignment = 1
+autowrap_mode = 3
+
 [node name="BotBreakdownPopup" parent="." unique_id=665126110 instance=ExtResource("4_botbre")]
 visible = false
 layout_mode = 1
