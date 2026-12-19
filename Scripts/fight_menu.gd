@@ -25,7 +25,7 @@ signal round_complete(entry_text : String)
 signal finish_requested(player_won: bool)
 
 
-## Adds a line with [param _contents] to the battle log on this device only.
+## Adds a line with [param _contents] to the battle log on this device only, and scrolls down to it.
 func generate_action_entry(_contents:String):
 	var _label = Label.new()
 	_label.text = "> " + _contents
@@ -49,6 +49,7 @@ func finish_fight(player_won: bool) -> void:
 
 #region Internal
 
+@onready var log_scroll: ScrollContainer = $Margin/Content/BattleLogPanel/ScrollContainer
 @onready var log_content: VBoxContainer = $Margin/Content/BattleLogPanel/ScrollContainer/Content
 @onready var round_timer: Timer = $"Round Timer"
 
@@ -62,6 +63,9 @@ var _log_entries : Array[Label] = []
 
 func _ready() -> void:
 	visibility_changed.connect(_on_visibility_changed)
+	# The scroll bar's range changes once a new log line has its final size.
+	# Deferred, so the log finishes its layout before it scrolls.
+	log_scroll.get_v_scroll_bar().changed.connect(_scroll_log_to_bottom, CONNECT_DEFERRED)
 	round_timer.wait_time = max_time_per_action
 	round_timer.timeout.connect(_fight_round)
 
@@ -73,6 +77,10 @@ func _on_visibility_changed() -> void:
 		# The fight is over, or the opponent disconnected.
 		_fight_running = false
 		round_timer.stop()
+
+
+func _scroll_log_to_bottom() -> void:
+	log_scroll.scroll_vertical = int(log_scroll.get_v_scroll_bar().max_value)
 
 
 func _start_fight() -> void:
