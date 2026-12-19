@@ -20,6 +20,14 @@ var accuracy:int:
 	get: return accuracy
 var speed : int
 
+enum AffectedStat{
+	HEALTH,
+	ATTACK_POWER,
+	ARMOR,
+	ACCURACY,
+	SPEED
+}
+
 func _init(_name: String, _health :int, _armor:int, _accuracy :int ,_speed:int,_attack_power:int) -> void:
 	name = _name
 	health = _health

@@ -36,20 +36,24 @@ func show_opponent_accepted() -> void:
 func populate_stats():
 	own_stats.text = "
 	Health: %d \n
+	Attack Power: %d \n
 	Armor: %d \n
 	Accuracy: %d \n
 	Speed: %d
 	" % [GameManager.own_bot.health,
+	GameManager.own_bot.attack_power,
 	GameManager.own_bot.armor, 
 	GameManager.own_bot.accuracy, 
 	GameManager.own_bot.speed]
 	
 	opponent_stats.text = "
 	Health: %d \n
+	Attack Power: %d \n
 	Armor: %d \n
 	Accuracy: %d \n
 	Speed: %d
 	" % [GameManager.opponent_bot.health,
+	GameManager.opponent_bot.attack_power,
 	GameManager.opponent_bot.armor, 
 	GameManager.opponent_bot.accuracy, 
 	GameManager.opponent_bot.speed]
