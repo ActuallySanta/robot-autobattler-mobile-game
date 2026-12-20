@@ -82,4 +82,4 @@ layout_mode = 1
 [node name="Round Timer" type="Timer" parent="." unique_id=1585874161]
 
 [connection signal="pressed" from="Margin/Content/Actions/SurrenderButton" to="." method="finish_fight" binds= [false]]
-[connection signal="pressed" from="Margin/Content/Actions/InfoButton" to="BotBreakdownPopup" method="show"]
+[connection signal="pressed" from="Margin/Content/Actions/InfoButton" to="BotBreakdownPopup" method="show_both_bots"]

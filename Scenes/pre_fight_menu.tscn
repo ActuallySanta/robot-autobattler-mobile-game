@@ -170,7 +170,7 @@ autowrap_mode = 3
 visible = false
 layout_mode = 1
 
-[connection signal="pressed" from="Margin/Columns/YourBot/BotButton" to="BotBreakdownPopup" method="show"]
+[connection signal="pressed" from="Margin/Columns/YourBot/BotButton" to="BotBreakdownPopup" method="show_own_bot"]
 [connection signal="pressed" from="Margin/Columns/Actions/AcceptButton" to="." method="_on_accept_button_pressed"]
 [connection signal="pressed" from="Margin/Columns/Actions/DenyButton" to="." method="_on_deny_button_pressed"]
-[connection signal="pressed" from="Margin/Columns/OpponentBot/BotButton" to="BotBreakdownPopup" method="show"]
+[connection signal="pressed" from="Margin/Columns/OpponentBot/BotButton" to="BotBreakdownPopup" method="show_opponent_bot"]

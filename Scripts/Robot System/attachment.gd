@@ -32,8 +32,11 @@ var rarity : ItemDropManager.Rarity
 var title : String:
 	get:
 		var _title := name
+		
 		for prefix in attached_prefixes:
 			_title = prefix.name + " " + _title
+		
+		_title = str(ItemDropManager.Rarity.find_key(rarity)).to_lower().capitalize() + " "+ _title
 		return _title
 	#Make it read only
 	set(_value):

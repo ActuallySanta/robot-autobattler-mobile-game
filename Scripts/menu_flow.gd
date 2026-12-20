@@ -20,7 +20,11 @@ class_name MenuFlow
 func show_menu(menu_path: NodePath) -> void:
 	var menu_to_show := get_node(menu_path)
 	for menu: Control in get_children():
-		menu.visible = menu == menu_to_show
+		if menu != menu_to_show:
+			menu.hide()
+	# Shown last, because opening a menu can switch to another one right away:
+	# a fight with a destroyed bot ends as soon as it opens.
+	menu_to_show.show()
 
 
 ## Sets both result screens to their win or lose version, then opens Post Match.
