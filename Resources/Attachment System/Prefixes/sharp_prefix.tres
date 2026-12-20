@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="AttachmentPrefix" format=3 uid="uid://dcoiekcr6tgms"]
+
+[ext_resource type="Script" uid="uid://bnojwovf23f08" path="res://Scripts/Robot System/attachment_prefix.gd" id="1_42fh2"]
+
+[resource]
+script = ExtResource("1_42fh2")
+name = "Sharp"
+affected_stats = Array[int]([1])

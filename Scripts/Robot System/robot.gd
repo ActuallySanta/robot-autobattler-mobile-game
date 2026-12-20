@@ -28,31 +28,69 @@ enum AffectedStat{
 	SPEED
 }
 
-func _init(_name: String, _health :int, _armor:int, _accuracy :int ,_speed:int,_attack_power:int) -> void:
+var attachments : AttachmentLoadout
+
+
+func _init(_name: String, _attachments : AttachmentLoadout) -> void:
 	name = _name
-	health = _health
-	armor = _armor
-	accuracy = _accuracy
-	speed = _speed
-	attack_power = _attack_power
+	attachments = _attachments
+	calculate_stats()
+
+## Sets every stat to the total bonus from the attachments. A stat that no attachment raises is 0,
+## with two exceptions: a chassis keeps health at [constant AttachmentChassis.MINIMUM_HEALTH] or more,
+## and a cortex keeps accuracy at its personality's [constant AttachmentCortex.MINIMUM_ACCURACY] or more.
+## Call it after changing [member attachments]. It also restores health lost in a fight.
+func calculate_stats() -> void:
+	var _equipped : Array[Attachment] = [attachments.cortex, attachments.chassis, attachments.movement]
+	_equipped.append_array(attachments.weapons)
+	
+	var _totals : Dictionary[AffectedStat,int] = {}
+	for _attachment in _equipped:
+		#Skip empty slots
+		if(not _attachment): continue
+		for _stat in _attachment.stat_effects:
+			_totals[_stat] = _totals.get(_stat, 0) + _attachment.stat_effects[_stat]
+	
+	health = _totals.get(AffectedStat.HEALTH, 0)
+	if(attachments.chassis):
+		health = maxi(health, AttachmentChassis.MINIMUM_HEALTH)
+	attack_power = _totals.get(AffectedStat.ATTACK_POWER, 0)
+	armor = _totals.get(AffectedStat.ARMOR, 0)
+	accuracy = _totals.get(AffectedStat.ACCURACY, 0)
+	if(attachments.cortex):
+		accuracy = maxi(accuracy, attachments.cortex.get_minimum_accuracy())
+	speed = _totals.get(AffectedStat.SPEED, 0)
 
 
+## Returns the robot as text values, so it can be sent to the other player.
+## "attachments" holds the whole loadout as JSON. Read it back with [method robot_from_dict].
+## Stats are left out, because they are calculated from the attachments.
 func robot_to_dict()->Dictionary[String,String]:
 	#Return an empty dict as a default
 	var _dict : Dictionary[String,String] = {}
 	
 	_dict["name"] = name
-	_dict["health"] = str(health)
-	_dict["armor"] = str(armor)
-	_dict["accuracy"] = str(accuracy)
-	_dict["speed"] = str(speed)
-	_dict["attack_power"] = str(attack_power)
+	
+	#Empty slots are left out
+	var _loadout_dict : Dictionary = {"weapons": []}
+	if(attachments.cortex):
+		_loadout_dict["cortex"] = attachments.cortex.attachment_to_dict()
+	if(attachments.chassis):
+		_loadout_dict["chassis"] = attachments.chassis.attachment_to_dict()
+	for _weapon in attachments.weapons:
+		_loadout_dict["weapons"].append(_weapon.attachment_to_dict())
+	if(attachments.movement):
+		_loadout_dict["movement"] = attachments.movement.attachment_to_dict()
+	_dict["attachments"] = JSON.stringify(_loadout_dict)
 	
 	return _dict
 
-## Returns a separate robot with the same stats, so changing one doesn't change the other.
+## Returns a separate robot with the same stats and attachments, so changing one doesn't change the other.
 func copy()->Robot:
-	return Robot.new(name,health,armor,accuracy,speed,attack_power)
+	var _copy := Robot.robot_from_dict(robot_to_dict())
+	#Health can be lower than what the attachments give, after taking damage
+	_copy.health = health
+	return _copy
 
 ##Do an attack with this robot as the attack and the opponent as the defender.
 ## A landed attack lowers [param _opponent]'s health, down to 0 at most.
@@ -73,18 +111,43 @@ func attack_bot(_opponent:Robot)->Dictionary:
 		_results["damage_taken"] = 0
 	return _results
 	
-## Generate a robot with a random name and stats for testing
+## Generate a robot with a random name and attachments for testing. Its stats come from the attachments
 static func generate_random() ->Robot:
-	return Robot.new("ROBOT " + str(randi()),randi_range(0,100),randi_range(0,100),randi_range(0,100),randi_range(0,100),randi_range(0,100))
+	return Robot.new("ROBOT " + str(randi()),AttachmentLoadout.generate_random_loadout())
 
+static func generate_empty() ->Robot:
+	return Robot.new("ROBOT",AttachmentLoadout.new())
+
+static func generate_set_rarity(_rarity:ItemDropManager.Rarity)-> Robot:
+	return Robot.new("ROBOT" + str(randi()),AttachmentLoadout.generate_set_rarity_loadout(_rarity))
+
+## Returns a new robot from [param _dict], made by [method robot_to_dict].
+## Its stats are calculated from the attachments. A missing loadout is empty, so every stat is 0.
 static func robot_from_dict(_dict:Dictionary[String,String])->Robot:
-	var _bot = Robot.generate_random()
+	var _bot = Robot.generate_empty()
 	
 	_bot.name = _dict.get("name", _bot.name)
-	_bot.health = _dict["health"] as int
-	_bot.armor = _dict["armor"] as int
-	_bot.accuracy = _dict["accuracy"] as int
-	_bot.speed = _dict["speed"] as int
-	_bot.attack_power = _dict.get("attack_power", str(_bot.attack_power)) as int
-
+	
+	var _loadout_dict = JSON.parse_string(_dict.get("attachments", "{}"))
+	if(not _loadout_dict is Dictionary):
+		return _bot
+	
+	if(_loadout_dict.has("cortex")):
+		_bot.attachments.cortex = AttachmentCortex.new()
+		_bot.attachments.cortex.load_from_dict(_loadout_dict["cortex"])
+	
+	if(_loadout_dict.has("chassis")):
+		_bot.attachments.chassis = AttachmentChassis.new()
+		_bot.attachments.chassis.load_from_dict(_loadout_dict["chassis"])
+	
+	for _weapon_dict : Dictionary in _loadout_dict.get("weapons", []):
+		var _weapon := AttachmentWeapon.new()
+		_weapon.load_from_dict(_weapon_dict)
+		_bot.attachments.weapons.append(_weapon)
+	
+	if(_loadout_dict.has("movement")):
+		_bot.attachments.movement = AttachmentMovementEnabler.new()
+		_bot.attachments.movement.load_from_dict(_loadout_dict["movement"])
+	
+	_bot.calculate_stats()
 	return _bot

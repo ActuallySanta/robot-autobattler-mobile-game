@@ -4,4 +4,6 @@
 
 [resource]
 script = ExtResource("1_ckq6g")
+name = "Durable"
+affected_stats = Array[int]([0])
 metadata/_custom_type_script = "uid://bnojwovf23f08"

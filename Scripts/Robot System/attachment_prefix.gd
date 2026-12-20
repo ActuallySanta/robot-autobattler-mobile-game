@@ -1,6 +1,8 @@
 extends Resource
 class_name AttachmentPrefix
 
-var name: String
+## The word shown in front of the attachment's name.
+@export var name: String
 
-var affected_stats : Array[Robot.AffectedStat] = []
+## The robot stats this prefix raises. How much depends on the attachment's rarity.
+@export var affected_stats : Array[Robot.AffectedStat] = []
