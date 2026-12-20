@@ -1,0 +1,2 @@
+extends Attachment
+class_name AttachmentWeapon

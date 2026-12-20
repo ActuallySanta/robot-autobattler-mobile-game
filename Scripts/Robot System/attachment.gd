@@ -10,7 +10,6 @@ enum Prefixes{
 }
 
 
-
 var attached_prefixes : Array[AttachmentPrefix] = []
 
 var name : String
@@ -43,7 +42,8 @@ var rarity_values : Dictionary[ItemDropManager.Rarity,int] ={
 
 
 func _init() -> void:
-	#Calculate 
+	rarity = ItemDropManager.get_rarity()
+	calculate_stat_addition()
 	pass
 
 func calculate_stat_addition() -> Dictionary[Robot.AffectedStat,int]:

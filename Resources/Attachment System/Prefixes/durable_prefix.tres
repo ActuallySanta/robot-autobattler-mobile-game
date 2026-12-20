@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="AttachmentPrefix" format=3 uid="uid://cvbe2t641xbnn"]
+
+[ext_resource type="Script" uid="uid://bnojwovf23f08" path="res://Scripts/Robot System/attachment_prefix.gd" id="1_ckq6g"]
+
+[resource]
+script = ExtResource("1_ckq6g")
+metadata/_custom_type_script = "uid://bnojwovf23f08"
