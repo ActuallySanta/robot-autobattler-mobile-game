@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dej8guifjv82"]
 
 [ext_resource type="Theme" uid="uid://d060ni3uxl0t" path="res://Themes/menu_theme.tres" id="1_menuth"]
-[ext_resource type="Script" uid="uid://8u2cnnrs0iok" path="res://Scripts/bot_breakdown_popup.gd" id="2_botbre"]
+[ext_resource type="Script" uid="uid://8u2cnnrs0iok" path="res://Scripts/Components/bot_breakdown_popup.gd" id="2_botbre"]
 
 [node name="BotBreakdownPopup" type="ColorRect" unique_id=1277492462]
 anchors_preset = 15

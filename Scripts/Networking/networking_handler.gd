@@ -12,6 +12,9 @@ signal both_players_accepted
 ## The other player ended the fight. [param player_won] is the result for this player.
 signal fight_result_received(player_won: bool)
 
+# The menus that need the other player. Losing the connection on any other menu changes nothing.
+const CONNECTED_MENUS : Array[NodePath] = [^"MatchMenu", ^"PreFightMenu", ^"FightMenu"]
+
 # Who has accepted the current match. Reset when a new opponent's robot arrives.
 var _own_player_accepted : bool = false
 var _opponent_player_accepted : bool = false
@@ -85,9 +88,13 @@ func _receive_fight_result(_player_won : bool) -> void:
 func _on_fight_menu_finish_requested(player_won: bool) -> void:
 	_receive_fight_result.rpc(not player_won)
 
-func return_to_match_menu(_id : int):
+## Goes back to Find a Match after losing the other player. Does nothing once the fight is over,
+## so the result screens stay open. [param _id] is unused: only some of the signals send it.
+func return_to_match_menu(_id : int = 0):
+	if(not CONNECTED_MENUS.any(flow.is_menu_open)): return
+	
 	#Re allow new connections if the last player left
-	if(multiplayer.is_server()):
+	if(client.is_server):
 		client.refuse_new_connections = false
 	
 	flow.show_menu("MatchMenu")

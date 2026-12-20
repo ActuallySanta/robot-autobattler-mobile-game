@@ -27,6 +27,11 @@ func show_menu(menu_path: NodePath) -> void:
 	menu_to_show.show()
 
 
+## Returns whether the menu at [param menu_path] (relative to this node) is the one on screen.
+func is_menu_open(menu_path: NodePath) -> bool:
+	return (get_node(menu_path) as Control).visible
+
+
 ## Sets both result screens to their win or lose version, then opens Post Match.
 func show_fight_result(player_won: bool) -> void:
 	post_match_menu.show_result(player_won)

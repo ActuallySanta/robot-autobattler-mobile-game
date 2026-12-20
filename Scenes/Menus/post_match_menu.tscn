@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d55db372y2bn"]
 
 [ext_resource type="Theme" uid="uid://d060ni3uxl0t" path="res://Themes/menu_theme.tres" id="1_menuth"]
-[ext_resource type="Script" uid="uid://cwkydny6p17p" path="res://Scripts/result_menu.gd" id="2_result"]
+[ext_resource type="Script" uid="uid://cwkydny6p17p" path="res://Scripts/Menus/result_menu.gd" id="2_result"]
 [ext_resource type="PackedScene" uid="uid://btvkpows3d3y" path="res://Scenes/Components/robot_victory.tscn" id="3_robotv"]
 
 [node name="PostMatchMenu" type="Control" unique_id=15413050 node_paths=PackedStringArray("win_nodes", "lose_nodes")]

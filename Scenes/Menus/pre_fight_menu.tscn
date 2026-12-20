@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d582maf15627"]
 
 [ext_resource type="Theme" uid="uid://d060ni3uxl0t" path="res://Themes/menu_theme.tres" id="1_menuth"]
-[ext_resource type="Script" uid="uid://dhcluol0soqr" path="res://Scripts/pre_fight_menu.gd" id="2_prefig"]
+[ext_resource type="Script" uid="uid://dhcluol0soqr" path="res://Scripts/Menus/pre_fight_menu.gd" id="2_prefig"]
 [ext_resource type="PackedScene" uid="uid://bvnjrtw3iy6s" path="res://Scenes/Components/robot_figure.tscn" id="3_robotf"]
 [ext_resource type="PackedScene" uid="uid://dej8guifjv82" path="res://Scenes/Components/bot_breakdown_popup.tscn" id="4_botbre"]
 

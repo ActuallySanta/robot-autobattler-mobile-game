@@ -2,15 +2,20 @@ extends Control
 
 ## For your code: the player pressed Next. Placeholder until a real connection moves on.
 signal next_pressed
+## For your code: the player pressed Back. This also leaves the session, see game.tscn.
+signal back_pressed
 
 @export var client : TubeClient
 
 @onready var join_code_label: Label = %JoinCodeLabel
 @onready var join_code_edit: LineEdit = %JoinCodeEdit
+@onready var code_window: PanelContainer = $Margin/Menu/BottomArea/CodeWindow
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	client.error_raised.connect(display_error)
+	#The join code stops working once the session is over
+	client.session_left.connect(code_window.hide)
 	pass # Replace with function body.
 
 
@@ -31,6 +36,9 @@ func _on_join_session_button_pressed() -> void:
 ## Placeholder: moves on without a connection
 func _on_next_button_pressed() -> void:
 	next_pressed.emit()
+
+func _on_back_button_pressed() -> void:
+	back_pressed.emit()
 
 func display_error(_code: TubeClient.SessionError, message: String):
 	%StatusLabel.text = "ERROR: " + message

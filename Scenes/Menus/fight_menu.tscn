@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c1tcjfc5tncx"]
 
 [ext_resource type="Theme" uid="uid://d060ni3uxl0t" path="res://Themes/menu_theme.tres" id="1_menuth"]
-[ext_resource type="Script" uid="uid://cijoi8qokef7" path="res://Scripts/fight_menu.gd" id="2_fightm"]
+[ext_resource type="Script" uid="uid://cijoi8qokef7" path="res://Scripts/Menus/fight_menu.gd" id="2_fightm"]
 [ext_resource type="PackedScene" uid="uid://dej8guifjv82" path="res://Scenes/Components/bot_breakdown_popup.tscn" id="3_botbre"]
 
 [node name="FightMenu" type="Control" unique_id=1151046448]

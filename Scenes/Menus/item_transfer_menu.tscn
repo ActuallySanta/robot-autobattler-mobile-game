@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b4ymahvjt3x5"]
 
 [ext_resource type="Theme" uid="uid://d060ni3uxl0t" path="res://Themes/menu_theme.tres" id="1_menuth"]
-[ext_resource type="Script" uid="uid://cwkydny6p17p" path="res://Scripts/result_menu.gd" id="2_result"]
+[ext_resource type="Script" uid="uid://cwkydny6p17p" path="res://Scripts/Menus/result_menu.gd" id="2_result"]
 [ext_resource type="PackedScene" uid="uid://cqy3mh5qxaae" path="res://Scenes/Components/item_icon.tscn" id="3_itemic"]
 
 [node name="ItemTransferMenu" type="Control" unique_id=1510918008 node_paths=PackedStringArray("win_nodes", "lose_nodes")]

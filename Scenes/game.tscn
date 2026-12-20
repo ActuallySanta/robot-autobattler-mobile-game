@@ -2,14 +2,16 @@
 
 [ext_resource type="Script" uid="uid://cy006uvidc4y" path="res://addons/tube/tube_client.gd" id="1_qxrlw"]
 [ext_resource type="Resource" uid="uid://dfjexb2q84n41" path="res://tube_context.tres" id="2_wrm1d"]
-[ext_resource type="PackedScene" uid="uid://bxog8lcjn3e6b" path="res://Scenes/match_menu.tscn" id="3_wrm1d"]
-[ext_resource type="Script" uid="uid://bwj037738rtwg" path="res://Scripts/networking_handler.gd" id="4_3dryh"]
-[ext_resource type="Script" uid="uid://dcpq0jsaqgte" path="res://Scripts/menu_flow.gd" id="5_flow"]
-[ext_resource type="PackedScene" uid="uid://d582maf15627" path="res://Scenes/pre_fight_menu.tscn" id="6_menu"]
-[ext_resource type="PackedScene" uid="uid://c1tcjfc5tncx" path="res://Scenes/fight_menu.tscn" id="7_menu"]
-[ext_resource type="PackedScene" uid="uid://d55db372y2bn" path="res://Scenes/post_match_menu.tscn" id="8_menu"]
-[ext_resource type="PackedScene" uid="uid://b4ymahvjt3x5" path="res://Scenes/item_transfer_menu.tscn" id="9_menu"]
-[ext_resource type="Script" uid="uid://c4kbsl1dem3nu" path="res://Scripts/keyboard_slide.gd" id="10_kbslide"]
+[ext_resource type="PackedScene" uid="uid://bxog8lcjn3e6b" path="res://Scenes/Menus/match_menu.tscn" id="3_wrm1d"]
+[ext_resource type="Script" uid="uid://bwj037738rtwg" path="res://Scripts/Networking/networking_handler.gd" id="4_3dryh"]
+[ext_resource type="Script" uid="uid://dcpq0jsaqgte" path="res://Scripts/Menus/menu_flow.gd" id="5_flow"]
+[ext_resource type="PackedScene" uid="uid://d582maf15627" path="res://Scenes/Menus/pre_fight_menu.tscn" id="6_menu"]
+[ext_resource type="PackedScene" uid="uid://c1tcjfc5tncx" path="res://Scenes/Menus/fight_menu.tscn" id="7_menu"]
+[ext_resource type="PackedScene" uid="uid://d55db372y2bn" path="res://Scenes/Menus/post_match_menu.tscn" id="8_menu"]
+[ext_resource type="PackedScene" uid="uid://b4ymahvjt3x5" path="res://Scenes/Menus/item_transfer_menu.tscn" id="9_menu"]
+[ext_resource type="Script" uid="uid://c4kbsl1dem3nu" path="res://Scripts/Components/keyboard_slide.gd" id="10_kbslide"]
+[ext_resource type="PackedScene" uid="uid://b5a4p4ghthl5r" path="res://Scenes/Menus/main_menu.tscn" id="11_menu"]
+[ext_resource type="PackedScene" uid="uid://dc4xct64fe6kh" path="res://Scenes/Menus/fight_mode_menu.tscn" id="12_menu"]
 
 [node name="Game" type="Node2D" unique_id=1076262781]
 
@@ -28,7 +30,13 @@ script = ExtResource("5_flow")
 post_match_menu = NodePath("PostMatchMenu")
 item_transfer_menu = NodePath("ItemTransferMenu")
 
+[node name="MainMenu" parent="CanvasLayer" unique_id=1587335930 instance=ExtResource("11_menu")]
+
+[node name="FightModeMenu" parent="CanvasLayer" unique_id=1681015859 instance=ExtResource("12_menu")]
+visible = false
+
 [node name="MatchMenu" parent="CanvasLayer" unique_id=1970872948 node_paths=PackedStringArray("client") instance=ExtResource("3_wrm1d")]
+visible = false
 size_flags_horizontal = 19
 size_flags_vertical = 19
 client = NodePath("../../TubeClient")
@@ -53,6 +61,11 @@ layer = NodePath("../CanvasLayer")
 [connection signal="entry_recieved" from="Networking Handler" to="CanvasLayer/FightMenu" method="_on_networking_handler_entry_recieved"]
 [connection signal="fight_result_received" from="Networking Handler" to="CanvasLayer/FightMenu" method="_on_networking_handler_fight_result_received"]
 [connection signal="opponent_accepted" from="Networking Handler" to="CanvasLayer/PreFightMenu" method="show_opponent_accepted"]
+[connection signal="fight_pressed" from="CanvasLayer/MainMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("FightModeMenu")]]
+[connection signal="back_pressed" from="CanvasLayer/FightModeMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("MainMenu")]]
+[connection signal="pvp_pressed" from="CanvasLayer/FightModeMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("MatchMenu")]]
+[connection signal="back_pressed" from="CanvasLayer/MatchMenu" to="TubeClient" method="leave_session"]
+[connection signal="back_pressed" from="CanvasLayer/MatchMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("FightModeMenu")]]
 [connection signal="next_pressed" from="CanvasLayer/MatchMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("PreFightMenu")]]
 [connection signal="fight_accepted" from="CanvasLayer/PreFightMenu" to="Networking Handler" method="_on_pre_fight_menu_fight_accepted"]
 [connection signal="fight_denied" from="CanvasLayer/PreFightMenu" to="Networking Handler" method="_on_pre_fight_menu_fight_denied"]
@@ -61,4 +74,5 @@ layer = NodePath("../CanvasLayer")
 [connection signal="finish_requested" from="CanvasLayer/FightMenu" to="Networking Handler" method="_on_fight_menu_finish_requested"]
 [connection signal="round_complete" from="CanvasLayer/FightMenu" to="Networking Handler" method="_on_fight_menu_round_complete"]
 [connection signal="continued" from="CanvasLayer/PostMatchMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("ItemTransferMenu")]]
-[connection signal="continued" from="CanvasLayer/ItemTransferMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("MatchMenu")]]
+[connection signal="continued" from="CanvasLayer/ItemTransferMenu" to="TubeClient" method="leave_session"]
+[connection signal="continued" from="CanvasLayer/ItemTransferMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("MainMenu")]]
