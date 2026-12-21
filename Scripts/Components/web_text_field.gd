@@ -23,8 +23,15 @@ func update(focused_control: Control) -> void:
 	
 	if _is_box_open and focused_control is LineEdit:
 		_cover(focused_control)
+		_browser_box.holdStill()
 	elif not _is_box_open and _covered_field:
 		_uncover()
+
+
+## How much of the bottom of the game the phone's keyboard covers, in screen pixels like
+## DisplayServer.virtual_keyboard_get_height(). 0 while it's closed, and outside the web build.
+func get_keyboard_height() -> float:
+	return _browser_box.getKeyboardHeight() if _browser_box and _is_box_open else 0.0
 
 #endregion
 
@@ -43,6 +50,9 @@ const CSS_ALIGNMENTS : Dictionary[HorizontalAlignment, String] = {
 # Godot adds its text box right before the canvas (library_godot_display.js, GodotDisplayVK).
 # It resets the box's size each time the keyboard opens, so place() runs on every focus.
 # Below 16 px, iPhones zoom the page in when a field gets focus.
+# iPhones also scroll the page to a field the keyboard would cover, and go too far. KeyboardSlide
+# moves the menu instead, so the box starts at the top, where there is nothing to scroll to, and
+# update() puts it over the field a frame later. holdStill() undoes any scrolling that's left.
 const BROWSER_CODE : String = """
 (function () {
 	const canvas = document.querySelector('canvas');
@@ -76,8 +86,19 @@ const BROWSER_CODE : String = """
 			if (maxLength > 0) box.maxLength = maxLength;
 			else box.removeAttribute('maxlength');
 		},
-		// iPhones can leave the page scrolled after the keyboard closes.
-		resetScroll() { window.scrollTo(0, 0); },
+		moveToTop() { box.style.top = `${canvas.getBoundingClientRect().top + window.scrollY}px`; },
+		holdStill() {
+			const view = window.visualViewport;
+			if (window.scrollX || window.scrollY || (view && view.offsetTop > 0)) window.scrollTo(0, 0);
+		},
+		getKeyboardHeight() {
+			const view = window.visualViewport;
+			if (!view) return 0;
+			const page = canvas.getBoundingClientRect();
+			const covered = page.bottom - view.offsetTop - view.height * view.scale;
+			// Less than this is one of the browser's bars, not a keyboard.
+			return covered < 100 ? 0 : covered * canvas.height / page.height;
+		},
 	};
 })();
 """
@@ -105,14 +126,17 @@ func _init() -> void:
 	_browser_box.listen(_open_changed_callback)
 
 
-# Runs during the tap that opens the keyboard, so the box is in place before the phone looks at it.
+# Runs during the tap that opens the keyboard, so the box is ready before the phone looks at it.
 # Closing waits for update(), because Godot closes and reopens the box while opening the keyboard.
 func _on_open_changed(arguments: Array) -> void:
 	_is_box_open = arguments[0]
 	if not _is_box_open: return
 	
 	var tree := Engine.get_main_loop() as SceneTree
-	update(tree.root.gui_get_focus_owner())
+	var field := tree.root.gui_get_focus_owner() as LineEdit
+	if field:
+		_cover(field)
+		_browser_box.moveToTop()
 
 
 func _cover(field: LineEdit) -> void:
@@ -135,7 +159,7 @@ func _uncover() -> void:
 	var field := _covered_field
 	_show_field_text()
 	_covered_field = null
-	_browser_box.resetScroll()
+	_browser_box.holdStill()
 	if is_instance_valid(field) and field.has_focus():
 		field.release_focus()
 

@@ -35,7 +35,7 @@ static func get_slide(field: Rect2, view_height: float, keyboard_height: float, 
 
 #region Internal
 
-# In the web build, browsers move the page for the keyboard, so this only lines up the text box.
+# In the web build, lines up the phone's text box and measures its keyboard.
 @onready var _web_text_field := WebTextField.new()
 
 
@@ -57,9 +57,14 @@ func _get_target_slide() -> float:
 
 
 func _get_keyboard_height() -> float:
-	if not OS.has_feature("mobile"):
+	var screen_height := 0.0
+	if OS.has_feature("web"):
+		screen_height = _web_text_field.get_keyboard_height()
+	elif OS.has_feature("mobile"):
+		screen_height = DisplayServer.virtual_keyboard_get_height()
+	else:
 		return preview_keyboard_height
 	# The system reports screen pixels, the menus use scaled units.
-	return DisplayServer.virtual_keyboard_get_height() / get_viewport().get_final_transform().get_scale().y
+	return screen_height / get_viewport().get_final_transform().get_scale().y
 
 #endregion
