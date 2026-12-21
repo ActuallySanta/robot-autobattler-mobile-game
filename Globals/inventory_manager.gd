@@ -1,6 +1,6 @@
 extends Node
 
-var items : Array[Item] = []
+var items : Array[Item]
 
 signal item_added(_item: Item)
 signal item_removed(_item:Item)

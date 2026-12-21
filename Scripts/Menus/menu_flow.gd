@@ -39,3 +39,7 @@ func show_fight_result(player_won: bool) -> void:
 	show_menu(get_path_to(post_match_menu))
 
 #endregion
+
+
+func _on_main_menu_inventory_pressed() -> void:
+	show_menu("InventoryMenu")

@@ -66,6 +66,7 @@ layer = NodePath("../CanvasLayer")
 [connection signal="fight_result_received" from="Networking Handler" to="CanvasLayer/FightMenu" method="_on_networking_handler_fight_result_received"]
 [connection signal="opponent_accepted" from="Networking Handler" to="CanvasLayer/PreFightMenu" method="show_opponent_accepted"]
 [connection signal="fight_pressed" from="CanvasLayer/MainMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("FightModeMenu")]]
+[connection signal="inventory_pressed" from="CanvasLayer/MainMenu" to="CanvasLayer" method="_on_main_menu_inventory_pressed"]
 [connection signal="back_pressed" from="CanvasLayer/FightModeMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("MainMenu")]]
 [connection signal="pvp_pressed" from="CanvasLayer/FightModeMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("MatchMenu")]]
 [connection signal="back_pressed" from="CanvasLayer/MatchMenu" to="TubeClient" method="leave_session"]
@@ -80,3 +81,4 @@ layer = NodePath("../CanvasLayer")
 [connection signal="continued" from="CanvasLayer/PostMatchMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("ItemTransferMenu")]]
 [connection signal="continued" from="CanvasLayer/ItemTransferMenu" to="TubeClient" method="leave_session"]
 [connection signal="continued" from="CanvasLayer/ItemTransferMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("MainMenu")]]
+[connection signal="back_pressed" from="CanvasLayer/InventoryMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("MainMenu")]]

@@ -7,11 +7,11 @@ class_name MainMenu
 ##     main_menu.shop_pressed.connect(open_shop)
 ##     main_menu.refresh_bot()     # after changing GameManager.own_bot
 ##
-## Only Fight leads somewhere so far. The other buttons just emit their signal.
+## Fight and Inventory lead to their menus. The other buttons just emit their signal.
 
 #region For your code
 
-## The player pressed Inventory. Placeholder: not connected yet.
+## The player pressed Inventory.
 signal inventory_pressed
 ## The player pressed Trade. Placeholder: not connected yet.
 signal trade_pressed
