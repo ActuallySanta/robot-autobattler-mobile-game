@@ -8,6 +8,8 @@ class_name MainMenu
 ##     main_menu.refresh_bot()     # after changing GameManager.own_bot
 ##
 ## Fight and Inventory lead to their menus. The other buttons just emit their signal.
+## Tapping a part panel lists the items that fit it. To equip from that list, connect the
+## popup's item_selected signal; slot_items_popup.gd has an example.
 
 #region For your code
 
@@ -21,9 +23,19 @@ signal fight_pressed
 signal shop_pressed
 ## The player pressed Settings. Placeholder: not connected yet.
 signal settings_pressed
+## The player tapped a part panel. [param slot] says which one.
+## The popup with the items that fit it is already open.
+signal attachment_slot_pressed(slot: AttachmentLoadout.Slot)
+
+## The part icons' tint for each rarity.
+@export var rarity_colors: RarityColorSet
+
+## The popup that lists the items for a slot. Listen to its [signal SlotItemsPopup.item_selected]
+## to act on the item the player taps.
+@onready var slot_items_popup: SlotItemsPopup = $SlotItemsPopup
 
 
-## Updates the name, part titles and stats to match the selected bot, GameManager.own_bot.
+## Updates the name, part icons, part titles and stats to match the selected bot, GameManager.own_bot.
 ## Runs by itself when the screen opens and after each swipe.
 func refresh_bot() -> void:
 	var bot: Robot = GameManager.own_bot
@@ -34,11 +46,11 @@ func refresh_bot() -> void:
 	})
 	
 	var loadout := bot.attachments
-	_cortex_title.text = _get_title(loadout.cortex)
-	_weapon_1_title.text = _get_title(_get_weapon(loadout, 0))
-	_weapon_2_title.text = _get_title(_get_weapon(loadout, 1))
-	_chassis_title.text = _get_title(loadout.chassis)
-	_movement_title.text = _get_title(loadout.movement)
+	_show_part(_cortex_part, loadout.cortex)
+	_show_part(_weapon_1_part, _get_weapon(loadout, 0))
+	_show_part(_weapon_2_part, _get_weapon(loadout, 1))
+	_show_part(_chassis_part, loadout.chassis)
+	_show_part(_movement_part, loadout.movement)
 	
 	_health_value.text = str(bot.health)
 	_attack_value.text = str(bot.attack_power)
@@ -60,11 +72,11 @@ const EMPTY_SLOT_TEXT : String = "None"
 # The text set in the scene, kept so it can be filled in again for the next bot.
 @onready var _page_template: String = _page_label.text
 
-@onready var _cortex_title: Label = $Margin/Content/BotArea/BotView/CortexPanel/Title
-@onready var _weapon_1_title: Label = $Margin/Content/BotArea/BotView/Weapon1Panel/Title
-@onready var _weapon_2_title: Label = $Margin/Content/BotArea/BotView/Weapon2Panel/Title
-@onready var _chassis_title: Label = $Margin/Content/BotArea/BotView/ChassisPanel/Title
-@onready var _movement_title: Label = $Margin/Content/BotArea/BotView/MovementPanel/Title
+@onready var _cortex_part: Control = $Margin/Content/BotArea/BotView/CortexPanel/Part
+@onready var _weapon_1_part: Control = $Margin/Content/BotArea/BotView/Weapon1Panel/Part
+@onready var _weapon_2_part: Control = $Margin/Content/BotArea/BotView/Weapon2Panel/Part
+@onready var _chassis_part: Control = $Margin/Content/BotArea/BotView/ChassisPanel/Part
+@onready var _movement_part: Control = $Margin/Content/BotArea/BotView/MovementPanel/Part
 
 @onready var _health_value: Label = $Margin/Content/StatsPanel/Stats/Health/Value
 @onready var _attack_value: Label = $Margin/Content/StatsPanel/Stats/Attack/Value
@@ -106,8 +118,21 @@ func _get_weapon(loadout: AttachmentLoadout, weapon_index: int) -> AttachmentWea
 	return loadout.weapons[weapon_index] if weapon_index < loadout.weapons.size() else null
 
 
-func _get_title(attachment: Attachment) -> String:
-	return attachment.title if attachment else EMPTY_SLOT_TEXT
+# Fills one panel's icon and title. An empty slot, or an attachment without an icon, shows only text.
+func _show_part(part: Control, attachment: Attachment) -> void:
+	var title: Label = part.get_node(^"Title")
+	title.text = attachment.title if attachment else EMPTY_SLOT_TEXT
+	
+	var icon: TextureRect = part.get_node(^"Icon")
+	icon.visible = attachment != null and attachment.icon != null
+	if icon.visible:
+		icon.texture = attachment.icon
+		icon.self_modulate = rarity_colors.get_color(attachment.rarity)
+
+
+func _on_slot_button_slot_pressed(slot: AttachmentLoadout.Slot) -> void:
+	slot_items_popup.show_items_for_slot(slot)
+	attachment_slot_pressed.emit(slot)
 
 
 func _on_inventory_button_pressed() -> void:

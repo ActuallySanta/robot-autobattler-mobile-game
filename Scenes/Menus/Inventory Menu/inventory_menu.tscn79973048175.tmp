@@ -1,0 +1,227 @@
+[gd_scene format=3 uid="uid://g5df3radceu0"]
+
+[ext_resource type="Script" uid="uid://bw4e4qm2je4f3" path="res://Scripts/Menus/Inventory Menu/inventory_menu.gd" id="1_5pv5i"]
+[ext_resource type="PackedScene" uid="uid://djcu7771e51yw" path="res://Scenes/Menus/Inventory Menu/item_slot.tscn" id="2_cpv6y"]
+
+[node name="InventoryMenu" type="Control" unique_id=1115892375]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_5pv5i")
+
+[node name="Content" type="VBoxContainer" parent="." unique_id=284720054]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=582006244]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09, 0.11, 0.15, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=611622856]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 48
+
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=562052789]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+theme_override_constants/separation = 20
+
+[node name="NamePanel" type="PanelContainer" parent="Margin/Content" unique_id=581479617]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Title" type="Label" parent="Margin/Content/NamePanel" unique_id=667834813]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Inventory"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Margin/Content" unique_id=52665907]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Item Container" type="GridContainer" parent="Margin/Content/ScrollContainer" unique_id=1374654038]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+columns = 4
+
+[node name="Item Slot" parent="Margin/Content/ScrollContainer/Item Container" unique_id=1632102875 instance=ExtResource("2_cpv6y")]
+layout_mode = 2
+
+[node name="Item Slot2" parent="Margin/Content/ScrollContainer/Item Container" unique_id=1584123513 instance=ExtResource("2_cpv6y")]
+layout_mode = 2
+
+[node name="Item Slot3" parent="Margin/Content/ScrollContainer/Item Container" unique_id=1488411948 instance=ExtResource("2_cpv6y")]
+layout_mode = 2
+
+[node name="Item Slot4" parent="Margin/Content/ScrollContainer/Item Container" unique_id=1374591557 instance=ExtResource("2_cpv6y")]
+layout_mode = 2
+
+[node name="Item Slot5" parent="Margin/Content/ScrollContainer/Item Container" unique_id=800933455 instance=ExtResource("2_cpv6y")]
+layout_mode = 2
+
+[node name="Item Slot6" parent="Margin/Content/ScrollContainer/Item Container" unique_id=99861585 instance=ExtResource("2_cpv6y")]
+layout_mode = 2
+
+[node name="Item Slot7" parent="Margin/Content/ScrollContainer/Item Container" unique_id=400541166 instance=ExtResource("2_cpv6y")]
+layout_mode = 2
+
+[node name="Item Slot8" parent="Margin/Content/ScrollContainer/Item Container" unique_id=504620765 instance=ExtResource("2_cpv6y")]
+layout_mode = 2
+
+[node name="Item Slot9" parent="Margin/Content/ScrollContainer/Item Container" unique_id=2142709681 instance=ExtResource("2_cpv6y")]
+layout_mode = 2
+
+[node name="Item Slot10" parent="Margin/Content/ScrollContainer/Item Container" unique_id=846545956 instance=ExtResource("2_cpv6y")]
+layout_mode = 2
+
+[node name="StatsPanel" type="PanelContainer" parent="Margin/Content" unique_id=1572248451]
+layout_mode = 2
+
+[node name="Stats" type="HBoxContainer" parent="Margin/Content/StatsPanel" unique_id=548723325]
+layout_mode = 2
+
+[node name="Health" type="VBoxContainer" parent="Margin/Content/StatsPanel/Stats" unique_id=636880439]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="Margin/Content/StatsPanel/Stats/Health" unique_id=1002598208]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "HP"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="Margin/Content/StatsPanel/Stats/Health" unique_id=1718931000]
+layout_mode = 2
+text = "--"
+horizontal_alignment = 1
+
+[node name="Attack" type="VBoxContainer" parent="Margin/Content/StatsPanel/Stats" unique_id=315878439]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="Margin/Content/StatsPanel/Stats/Attack" unique_id=528515195]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "ATK"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="Margin/Content/StatsPanel/Stats/Attack" unique_id=7702228]
+layout_mode = 2
+text = "--"
+horizontal_alignment = 1
+
+[node name="Armor" type="VBoxContainer" parent="Margin/Content/StatsPanel/Stats" unique_id=881712691]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="Margin/Content/StatsPanel/Stats/Armor" unique_id=191874666]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "ARM"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="Margin/Content/StatsPanel/Stats/Armor" unique_id=1387512114]
+layout_mode = 2
+text = "--"
+horizontal_alignment = 1
+
+[node name="Accuracy" type="VBoxContainer" parent="Margin/Content/StatsPanel/Stats" unique_id=1778330510]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="Margin/Content/StatsPanel/Stats/Accuracy" unique_id=153725489]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "ACC"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="Margin/Content/StatsPanel/Stats/Accuracy" unique_id=781615182]
+layout_mode = 2
+text = "--"
+horizontal_alignment = 1
+
+[node name="Speed" type="VBoxContainer" parent="Margin/Content/StatsPanel/Stats" unique_id=2111754600]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="Margin/Content/StatsPanel/Stats/Speed" unique_id=1855593399]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "SPD"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="Margin/Content/StatsPanel/Stats/Speed" unique_id=644177638]
+layout_mode = 2
+text = "--"
+horizontal_alignment = 1
+
+[node name="Navigation" type="HBoxContainer" parent="Margin/Content" unique_id=1670339939]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="InventoryButton" type="Button" parent="Margin/Content/Navigation" unique_id=259863118]
+custom_minimum_size = Vector2(117, 96)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "Inventory"
+
+[node name="TradeButton" type="Button" parent="Margin/Content/Navigation" unique_id=1155954616]
+custom_minimum_size = Vector2(117, 96)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "Trade"
+
+[node name="FightButton" type="Button" parent="Margin/Content/Navigation" unique_id=772771498]
+custom_minimum_size = Vector2(172, 96)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 36
+text = "Fight"
+
+[node name="ShopButton" type="Button" parent="Margin/Content/Navigation" unique_id=1898607327]
+custom_minimum_size = Vector2(117, 96)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "Shop"
+
+[node name="SettingsButton" type="Button" parent="Margin/Content/Navigation" unique_id=666574961]
+custom_minimum_size = Vector2(117, 96)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "Settings"

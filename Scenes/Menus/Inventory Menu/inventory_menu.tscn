@@ -71,7 +71,7 @@ scroll_deadzone = 24
 layout_mode = 2
 size_flags_horizontal = 19
 size_flags_vertical = 19
-columns = 4
+columns = 5
 
 [node name="Item Slot" parent="Margin/Content/ScrollContainer/Item Container" unique_id=1632102875 instance=ExtResource("2_cpv6y")]
 layout_mode = 2
@@ -104,6 +104,7 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Info Panel" type="PanelContainer" parent="Margin/Content" unique_id=1868620850]
+custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
 
 [node name="Stats" type="HBoxContainer" parent="Margin/Content/Info Panel" unique_id=1115459160]
@@ -112,102 +113,27 @@ layout_mode = 2
 [node name="Item Info Label" type="Label" parent="Margin/Content/Info Panel/Stats" unique_id=1009182014]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 1
 theme_override_font_sizes/font_size = 24
 text = "STATS STATS STATS"
+vertical_alignment = 1
 autowrap_mode = 3
+clip_text = true
+resize_font_to_fit = true
+minimum_font_size = 16
+maximum_font_size = 40
 
 [node name="Part Stat Info Label" type="Label" parent="Margin/Content/Info Panel/Stats" unique_id=853992035]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 1
 theme_override_font_sizes/font_size = 24
 text = "STATS STATS STATS"
-autowrap_mode = 3
-
-[node name="StatsPanel" type="PanelContainer" parent="Margin/Content" unique_id=1572248451]
-layout_mode = 2
-
-[node name="Stats" type="HBoxContainer" parent="Margin/Content/StatsPanel" unique_id=548723325]
-layout_mode = 2
-
-[node name="Health" type="VBoxContainer" parent="Margin/Content/StatsPanel/Stats" unique_id=636880439]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 0
-
-[node name="Caption" type="Label" parent="Margin/Content/StatsPanel/Stats/Health" unique_id=1002598208]
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "HP"
-horizontal_alignment = 1
-
-[node name="Value" type="Label" parent="Margin/Content/StatsPanel/Stats/Health" unique_id=1718931000]
-layout_mode = 2
-text = "--"
-horizontal_alignment = 1
-
-[node name="Attack" type="VBoxContainer" parent="Margin/Content/StatsPanel/Stats" unique_id=315878439]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 0
-
-[node name="Caption" type="Label" parent="Margin/Content/StatsPanel/Stats/Attack" unique_id=528515195]
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "ATK"
-horizontal_alignment = 1
-
-[node name="Value" type="Label" parent="Margin/Content/StatsPanel/Stats/Attack" unique_id=7702228]
-layout_mode = 2
-text = "--"
-horizontal_alignment = 1
-
-[node name="Armor" type="VBoxContainer" parent="Margin/Content/StatsPanel/Stats" unique_id=881712691]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 0
-
-[node name="Caption" type="Label" parent="Margin/Content/StatsPanel/Stats/Armor" unique_id=191874666]
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "ARM"
-horizontal_alignment = 1
-
-[node name="Value" type="Label" parent="Margin/Content/StatsPanel/Stats/Armor" unique_id=1387512114]
-layout_mode = 2
-text = "--"
-horizontal_alignment = 1
-
-[node name="Accuracy" type="VBoxContainer" parent="Margin/Content/StatsPanel/Stats" unique_id=1778330510]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 0
-
-[node name="Caption" type="Label" parent="Margin/Content/StatsPanel/Stats/Accuracy" unique_id=153725489]
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "ACC"
-horizontal_alignment = 1
-
-[node name="Value" type="Label" parent="Margin/Content/StatsPanel/Stats/Accuracy" unique_id=781615182]
-layout_mode = 2
-text = "--"
-horizontal_alignment = 1
-
-[node name="Speed" type="VBoxContainer" parent="Margin/Content/StatsPanel/Stats" unique_id=2111754600]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 0
-
-[node name="Caption" type="Label" parent="Margin/Content/StatsPanel/Stats/Speed" unique_id=1855593399]
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "SPD"
-horizontal_alignment = 1
-
-[node name="Value" type="Label" parent="Margin/Content/StatsPanel/Stats/Speed" unique_id=644177638]
-layout_mode = 2
-text = "--"
-horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+resize_font_to_fit = true
+minimum_font_size = 16
+maximum_font_size = 40
 
 [node name="BackButton" type="Button" parent="Margin/Content" unique_id=1204417733]
 custom_minimum_size = Vector2(300, 88)

@@ -2,6 +2,16 @@
 
 [ext_resource type="Script" uid="uid://cpyxrcipo2va0" path="res://Scripts/Menus/Inventory Menu/item_slot.gd" id="1_k4stm"]
 [ext_resource type="Texture2D" uid="uid://c64iapkfufbk" path="res://icon.svg" id="2_1mbgf"]
+[ext_resource type="Resource" uid="uid://bf0gachxpn13" path="res://Resources/Attachment System/rarity_colors.tres" id="3_rarity"]
+
+[sub_resource type="Theme" id="Theme_rfjv2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1mbgf"]
+bg_color = Color(0.18142667, 0.21282443, 0.2755821, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
 
 [node name="Item Slot" type="MarginContainer" unique_id=160167061]
 anchors_preset = 15
@@ -11,10 +21,12 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 script = ExtResource("1_k4stm")
+rarity_colors = ExtResource("3_rarity")
 
-[node name="Slot" type="ColorRect" parent="." unique_id=1321670870]
+[node name="Slot" type="Panel" parent="." unique_id=1218848852]
 layout_mode = 2
-color = Color(0.16, 0.19, 0.25, 1)
+theme = SubResource("Theme_rfjv2")
+theme_override_styles/panel = SubResource("StyleBoxFlat_1mbgf")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=411916906]
 layout_mode = 2

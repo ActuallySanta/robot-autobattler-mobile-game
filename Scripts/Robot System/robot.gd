@@ -186,13 +186,13 @@ func attack_bot(_opponent:Robot)->Dictionary:
 	
 ## Generate a robot with a random name and attachments for testing. Its stats come from the attachments
 static func generate_random() ->Robot:
-	return Robot.new("ROBOT " + str(randi()),AttachmentLoadout.generate_random_loadout())
+	return Robot.new("ROBOT " + str(randi_range(0,100)),AttachmentLoadout.generate_random_loadout())
 
 static func generate_empty() ->Robot:
 	return Robot.new("ROBOT",AttachmentLoadout.new())
 
 static func generate_set_rarity(_rarity:ItemDropManager.Rarity)-> Robot:
-	return Robot.new("ROBOT" + str(randi()),AttachmentLoadout.generate_set_rarity_loadout(_rarity))
+	return Robot.new("ROBOT " + str(randi_range(0,100)),AttachmentLoadout.generate_set_rarity_loadout(_rarity))
 
 ## Returns a new robot from [param _dict], made by [method robot_to_dict].
 ## Its stats are calculated from the attachments. A missing loadout is empty, so every stat is 0.

@@ -13,7 +13,7 @@ var opponent_bot : Robot
 
 func _ready() -> void:
 	for i in OWN_BOT_COUNT:
-		own_bots.append(Robot.generate_random())
+		own_bots.append(Robot.generate_set_rarity(ItemDropManager.Rarity.COMMON))
 	select_own_bot(0)
 
 ## Makes the bot at [param bot_index] in [member own_bots] the one that fights.
