@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b6qok7ephooib" path="res://Scripts/Menus/main_menu.gd" id="2_mainme"]
 [ext_resource type="Script" uid="uid://dfgs0sowakbtp" path="res://Scripts/Components/bot_carousel.gd" id="3_botcar"]
 [ext_resource type="PackedScene" uid="uid://bvnjrtw3iy6s" path="res://Scenes/Components/robot_figure.tscn" id="4_robotf"]
+[ext_resource type="Script" uid="uid://cpvdf055worvs" path="res://Scripts/Components/build_info_label.gd" id="5_buildi"]
 
 [node name="MainMenu" type="Control" unique_id=647618720]
 layout_mode = 3
@@ -388,6 +389,22 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 20
 text = "Settings"
+
+[node name="BuildInfo" type="Label" parent="." unique_id=1420386517]
+modulate = Color(1, 1, 1, 0.5)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -38.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 18
+text = "Build {build}"
+horizontal_alignment = 1
+script = ExtResource("5_buildi")
 
 [connection signal="editing_toggled" from="Margin/Content/NamePanel/RobotName" to="." method="_on_robot_name_editing_toggled"]
 [connection signal="page_changed" from="Margin/Content/BotArea/BotView/Carousel" to="." method="_on_carousel_page_changed"]

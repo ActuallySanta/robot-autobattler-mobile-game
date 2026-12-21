@@ -1,0 +1,93 @@
+# Exports the game with the "Web" preset (export_presets.cfg) and publishes it
+# to GitHub Pages. Runs on every push to main, or by hand from the Actions tab
+# ("Run workflow").
+#
+# One-time setup: repo Settings -> Pages -> Build and deployment -> Source:
+# "GitHub Actions".
+name: Deploy web build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deploy at a time; a newer push cancels an older one.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  # Must match the editor the project is made with (Godot 4.8, standard build).
+  # Upgrading = change this one line.
+  GODOT_VERSION: "4.8"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache Godot and export templates
+        id: cache-godot
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.stable
+          key: godot-${{ env.GODOT_VERSION }}
+
+      - name: Download Godot and export templates
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        # Outside the checkout, so none of it can end up in the export.
+        working-directory: ${{ runner.temp }}
+        run: |
+          base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
+          mkdir -p ~/godot
+          curl -fsSL -o godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
+          curl -fsSL -o templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          unzip -q templates.tpz
+          dest=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p "$dest"
+          mv templates/* "$dest"
+          rm -rf godot.zip templates.tpz templates
+
+      - name: Import project
+        # Builds .godot/ (imported assets, uid and class_name caches) before
+        # exporting. Import can exit non-zero on harmless warnings, so don't
+        # fail here; the export step fails loudly if something is really broken.
+        run: ~/godot/godot --headless --import || true
+
+      - name: Stamp the build
+        # The main menu shows this line (BuildInfoLabel), so a phone can tell
+        # which build it's running. Shipped by the preset's include_filter;
+        # gitignored, so local builds just say "Build dev".
+        run: |
+          echo "$(git rev-parse --short HEAD) · $(date -u '+%Y-%m-%d %H:%M') UTC" > build_info.txt
+          cat build_info.txt
+
+      - name: Export web build
+        run: |
+          mkdir -p Builds/Web
+          ~/godot/godot --headless --export-release "Web" Builds/Web/index.html
+          test -f Builds/Web/index.pck
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: Builds/Web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,3 +1,9 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Web export (built and deployed by .github/workflows/deploy-web.yml)
+/Builds/
+
+# Written by the web deploy workflow (shown on the main menu by BuildInfoLabel)
+/build_info.txt
