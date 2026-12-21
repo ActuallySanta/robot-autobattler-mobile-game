@@ -19,6 +19,7 @@ static func generate_set_rarity_attachment(_rarity : ItemDropManager.Rarity) -> 
 	var _attachment := AttachmentMovementEnabler.new()
 	_attachment.rarity = _rarity
 	_attachment.name = _attachment.attachment_names.pick_random()
+	_attachment.update_icon()
 	_attachment.add_random_prefixes()
 	InventoryManager.add_item_to_inventory(_attachment)
 	return _attachment

@@ -1,22 +1,40 @@
 [gd_scene format=3 uid="uid://djcu7771e51yw"]
 
 [ext_resource type="Script" uid="uid://cpyxrcipo2va0" path="res://Scripts/Menus/Inventory Menu/item_slot.gd" id="1_k4stm"]
+[ext_resource type="Texture2D" uid="uid://c64iapkfufbk" path="res://icon.svg" id="2_1mbgf"]
 
-[node name="Item Slot" type="Node2D" unique_id=1632102875]
+[node name="Item Slot" type="MarginContainer" unique_id=160167061]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
 script = ExtResource("1_k4stm")
 
 [node name="Slot" type="ColorRect" parent="." unique_id=1321670870]
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 2
+color = Color(0.16, 0.19, 0.25, 1)
 
-[node name="Item Icon" type="Sprite2D" parent="." unique_id=1495129522]
-position = Vector2(20.000002, 20)
-scale = Vector2(0.2890625, 0.2890625)
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=411916906]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
-[node name="Button" type="Button" parent="." unique_id=530908195]
+[node name="Button" type="Button" parent="MarginContainer" unique_id=530908195]
 self_modulate = Color(1, 1, 1, 0)
-offset_right = 8.0
-offset_bottom = 8.0
-scale = Vector2(5, 5)
+layout_mode = 2
 size_flags_horizontal = 19
 size_flags_vertical = 19
+mouse_filter = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=1196882280]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_1mbgf")
+expand_mode = 5
+stretch_mode = 5
+
+[connection signal="pressed" from="MarginContainer/Button" to="." method="_on_button_pressed"]

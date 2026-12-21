@@ -31,6 +31,8 @@ func _init() -> void:
 			name = "Strategist Cortex"
 		Personality.UNPREDICTABLE:
 			name = "Rogue Cortex"
+	
+	update_icon()
 
 ## Returns a cortex with a random rarity and a random personality, which decides its name.
 static func generate_random_attachment() -> AttachmentCortex:

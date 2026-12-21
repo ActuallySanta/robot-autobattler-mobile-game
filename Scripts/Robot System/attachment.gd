@@ -22,11 +22,15 @@ const PREFIX_PATHS : Dictionary[Prefixes,String] = {
 	Prefixes.PRECISE: "uid://dsxspvatkucav",
 }
 
+## The asset that pairs each attachment name with its icon.
+## Open Resources/Attachment System/attachment_icons.tres in the Inspector to change an icon.
+const ICON_SET_PATH : String = "uid://d4wnnxrbn832"
+
 var attachment_names : Array[String]
 
 var attached_prefixes : Array[AttachmentPrefix] = []
 
-var name : String
+
 var rarity : ItemDropManager.Rarity
 
 ## The robot this attachment is equipped on, or null when it is only in the inventory.
@@ -90,6 +94,12 @@ func add_random_prefixes() -> void:
 		attached_prefixes.append(load(PREFIX_PATHS[PREFIX_PATHS.keys().pick_random()]))
 	calculate_stat_addition()
 
+## Sets [member Item.icon] to the icon paired with this attachment's name, or null if it has none.
+## Call it after changing the name.
+func update_icon() -> void:
+	var _icon_set : AttachmentIconSet = load(ICON_SET_PATH)
+	icon = _icon_set.get_icon(name)
+
 ## Returns this attachment's data using only types that can be turned into JSON.
 func attachment_to_dict() -> Dictionary:
 	var _prefixes : Array = []
@@ -102,6 +112,7 @@ func attachment_to_dict() -> Dictionary:
 ## Missing fields keep their current value, except prefixes, which are cleared.
 func load_from_dict(_dict : Dictionary) -> void:
 	name = _dict.get("name", name)
+	update_icon()
 	#JSON turns every number into a float, so convert them back
 	rarity = int(_dict.get("rarity", rarity)) as ItemDropManager.Rarity
 	

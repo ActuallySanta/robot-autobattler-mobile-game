@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="AttachmentIconSet" format=3 uid="uid://d4wnnxrbn832"]
+
+[ext_resource type="Texture2D" uid="uid://o2adu2vgkwrc" path="res://Visual/Icons/Attachments/berserker_cortex.svg" id="1_382yy"]
+[ext_resource type="Texture2D" uid="uid://bg8sdsgerpljl" path="res://Visual/Icons/Attachments/warden_cortex.svg" id="2_6raft"]
+[ext_resource type="Texture2D" uid="uid://cpgvpvbpc1t31" path="res://Visual/Icons/Attachments/strategist_cortex.svg" id="3_k8mqy"]
+[ext_resource type="Texture2D" uid="uid://ceg4ujbih8jdm" path="res://Visual/Icons/Attachments/rogue_cortex.svg" id="4_hiwjg"]
+[ext_resource type="Texture2D" uid="uid://cjiv1oi21a2vt" path="res://Visual/Icons/Attachments/kevlar_chassis.svg" id="5_qjmpp"]
+[ext_resource type="Texture2D" uid="uid://dcvqt1hdkfscp" path="res://Visual/Icons/Attachments/anti_magnetic_chassis.svg" id="6_nlkj0"]
+[ext_resource type="Texture2D" uid="uid://05abtvs08xdw" path="res://Visual/Icons/Attachments/smart_chassis.svg" id="7_wm0hl"]
+[ext_resource type="Texture2D" uid="uid://dyvhky4yrjgos" path="res://Visual/Icons/Attachments/heavy_plated_chassis.svg" id="8_duxrv"]
+[ext_resource type="Texture2D" uid="uid://b65ndq1sbdb72" path="res://Visual/Icons/Attachments/electro_sword.svg" id="9_qc7xi"]
+[ext_resource type="Texture2D" uid="uid://x341dcakdo5u" path="res://Visual/Icons/Attachments/power_saw.svg" id="10_omfr6"]
+[ext_resource type="Texture2D" uid="uid://brhuxit8qot1c" path="res://Visual/Icons/Attachments/gun.svg" id="11_a2ilr"]
+[ext_resource type="Texture2D" uid="uid://6gngdo7c8ivi" path="res://Visual/Icons/Attachments/blaster_9000.svg" id="12_c8kmq"]
+[ext_resource type="Texture2D" uid="uid://cgr81ymri230u" path="res://Visual/Icons/Attachments/power_axe.svg" id="13_mehce"]
+[ext_resource type="Texture2D" uid="uid://tmmes4xu0f2r" path="res://Visual/Icons/Attachments/acid_gauntlet.svg" id="14_efldp"]
+[ext_resource type="Texture2D" uid="uid://cgu5hwes10un8" path="res://Visual/Icons/Attachments/tank_treads.svg" id="15_e3u06"]
+[ext_resource type="Texture2D" uid="uid://c8881s7ira1am" path="res://Visual/Icons/Attachments/supersonic_thrusters.svg" id="16_plw0t"]
+[ext_resource type="Texture2D" uid="uid://bi6gseb0177p5" path="res://Visual/Icons/Attachments/piston_joints.svg" id="17_i80tk"]
+[ext_resource type="Texture2D" uid="uid://cklu6khoq0aj8" path="res://Visual/Icons/Attachments/toyota_camry.svg" id="18_j1gk3"]
+[ext_resource type="Script" uid="uid://c7posfpnj6dd8" path="res://Scripts/Robot System/attachment_icon_set.gd" id="19_kqp0l"]
+
+[resource]
+script = ExtResource("19_kqp0l")
+icons = Dictionary[String, Texture2D]({
+"Acid Gauntlet": ExtResource("14_efldp"),
+"Anti-Magnetic Thimblewomper": ExtResource("6_nlkj0"),
+"Berserker Cortex": ExtResource("1_382yy"),
+"Electro Sword": ExtResource("9_qc7xi"),
+"Heavy Plated Modular Egringchidler": ExtResource("8_duxrv"),
+"Just a Gun": ExtResource("11_a2ilr"),
+"Multi-Threaded Kevlar Chumple": ExtResource("5_qjmpp"),
+"Penis Blaster 9000": ExtResource("12_c8kmq"),
+"Piston Actuated Articulation Joints": ExtResource("17_i80tk"),
+"Power Axe": ExtResource("13_mehce"),
+"Power Saw": ExtResource("10_omfr6"),
+"Rogue Cortex": ExtResource("4_hiwjg"),
+"Strategist Cortex": ExtResource("3_k8mqy"),
+"Supersonic Thrusters": ExtResource("16_plw0t"),
+"Tank Treads": ExtResource("15_e3u06"),
+"Used 2002 Toyota Camry": ExtResource("18_j1gk3"),
+"Warden Cortex": ExtResource("2_6raft"),
+"X-4500 Smart Cringledingy": ExtResource("7_wm0hl")
+})
