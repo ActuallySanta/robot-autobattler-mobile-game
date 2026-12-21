@@ -78,13 +78,6 @@ jobs:
           ~/godot/godot --headless --export-release "Web" Builds/Web/index.html
           test -f Builds/Web/index.pck
 
-      - name: Add the keyboard test page
-        # Temporary: finds out why iPhones don't open their keyboard. Remove
-        # this step and tools/keyboard_test once that's fixed.
-        run: |
-          mkdir -p Builds/Web/keyboard-test
-          cp tools/keyboard_test/index.html Builds/Web/keyboard-test/index.html
-
       - uses: actions/upload-pages-artifact@v5
         with:
           path: Builds/Web

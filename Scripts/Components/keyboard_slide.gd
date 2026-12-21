@@ -35,7 +35,13 @@ static func get_slide(field: Rect2, view_height: float, keyboard_height: float, 
 
 #region Internal
 
+# In the web build, browsers move the page for the keyboard, so this only lines up the text box.
+@onready var _web_text_field := WebTextField.new()
+
+
 func _process(delta: float) -> void:
+	_web_text_field.update(get_viewport().gui_get_focus_owner())
+	
 	# Moving a button under a held finger would cancel the tap.
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		return
