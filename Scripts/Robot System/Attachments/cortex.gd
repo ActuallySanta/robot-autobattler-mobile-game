@@ -37,10 +37,12 @@ static func generate_random_attachment() -> AttachmentCortex:
 	return generate_set_rarity_attachment(ItemDropManager.get_rarity())
 
 ## Returns a cortex of rarity [param _rarity] with a random personality, which decides its name.
+## It is also added to the inventory.
 static func generate_set_rarity_attachment(_rarity : ItemDropManager.Rarity) -> AttachmentCortex:
 	var _attachment := AttachmentCortex.new()
 	_attachment.rarity = _rarity
 	_attachment.add_random_prefixes()
+	InventoryManager.add_item_to_inventory(_attachment)
 	return _attachment
 
 ## Returns the least accuracy a robot with this cortex can have, set by its personality.

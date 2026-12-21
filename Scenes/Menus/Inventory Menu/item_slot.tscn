@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://djcu7771e51yw"]
+
+[ext_resource type="Script" uid="uid://cpyxrcipo2va0" path="res://Scripts/Menus/Inventory Menu/item_slot.gd" id="1_k4stm"]
+
+[node name="Item Slot" type="Node2D" unique_id=1632102875]
+script = ExtResource("1_k4stm")
+
+[node name="Slot" type="ColorRect" parent="." unique_id=1321670870]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Item Icon" type="Sprite2D" parent="." unique_id=1495129522]
+position = Vector2(20.000002, 20)
+scale = Vector2(0.2890625, 0.2890625)
+
+[node name="Button" type="Button" parent="." unique_id=530908195]
+self_modulate = Color(1, 1, 1, 0)
+offset_right = 8.0
+offset_bottom = 8.0
+scale = Vector2(5, 5)
+size_flags_horizontal = 19
+size_flags_vertical = 19

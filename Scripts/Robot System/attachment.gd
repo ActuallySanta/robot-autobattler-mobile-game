@@ -1,4 +1,4 @@
-extends Resource
+extends Item
 class_name Attachment
 
 ## How many random prefixes a generated attachment gets.
@@ -28,6 +28,19 @@ var attached_prefixes : Array[AttachmentPrefix] = []
 
 var name : String
 var rarity : ItemDropManager.Rarity
+
+## The robot this attachment is equipped on, or null when it is only in the inventory.
+## [method Robot.calculate_stats] sets it for every equipped attachment.
+## Set it to null when you take the attachment off a robot.
+var attached_robot : Robot:
+	get:
+		return _attached_robot_reference.get_ref() if _attached_robot_reference else null
+	set(value):
+		_attached_robot_reference = weakref(value) if value else null
+
+# Held as a weak reference: the robot already holds this attachment, and two
+# resources holding each other would never be freed.
+var _attached_robot_reference : WeakRef = null
 
 var title : String:
 	get:
@@ -62,11 +75,12 @@ static func generate_random_attachment() -> Attachment:
 	return generate_set_rarity_attachment(ItemDropManager.get_rarity())
 
 ## Returns a plain attachment without a name. Each attachment type overrides this to return its own type.
-## The rarity is [param _rarity].
+## The rarity is [param _rarity]. It is also added to the inventory.
 static func generate_set_rarity_attachment(_rarity : ItemDropManager.Rarity) -> Attachment:
 	var _attachment := Attachment.new()
 	_attachment.rarity = _rarity
 	_attachment.add_random_prefixes()
+	InventoryManager.add_item_to_inventory(_attachment)
 	return _attachment
 
 ## Adds [constant MIN_PREFIX_COUNT] random prefixes, then updates [member stat_effects].

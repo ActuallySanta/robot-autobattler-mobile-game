@@ -47,7 +47,7 @@ size_flags_horizontal = 4
 [node name="Header" type="Label" parent="Margin/Content/HeaderPanel" unique_id=477795754]
 layout_mode = 2
 theme_type_variation = &"HeaderLabel"
-text = "Choose a Fight"
+text = "Fight Mode"
 horizontal_alignment = 1
 
 [node name="Modes" type="VBoxContainer" parent="Margin/Content" unique_id=764981295]
@@ -60,6 +60,7 @@ alignment = 1
 custom_minimum_size = Vector2(400, 280)
 layout_mode = 2
 size_flags_horizontal = 4
+size_flags_vertical = 3
 theme_override_font_sizes/font_size = 48
 text = "PVP"
 

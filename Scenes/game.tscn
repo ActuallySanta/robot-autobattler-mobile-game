@@ -2,16 +2,17 @@
 
 [ext_resource type="Script" uid="uid://cy006uvidc4y" path="res://addons/tube/tube_client.gd" id="1_qxrlw"]
 [ext_resource type="Resource" uid="uid://dfjexb2q84n41" path="res://tube_context.tres" id="2_wrm1d"]
-[ext_resource type="PackedScene" uid="uid://bxog8lcjn3e6b" path="res://Scenes/Menus/match_menu.tscn" id="3_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://bxog8lcjn3e6b" path="res://Scenes/Menus/Fight Menu/match_menu.tscn" id="3_wrm1d"]
 [ext_resource type="Script" uid="uid://bwj037738rtwg" path="res://Scripts/Networking/networking_handler.gd" id="4_3dryh"]
 [ext_resource type="Script" uid="uid://dcpq0jsaqgte" path="res://Scripts/Menus/menu_flow.gd" id="5_flow"]
-[ext_resource type="PackedScene" uid="uid://d582maf15627" path="res://Scenes/Menus/pre_fight_menu.tscn" id="6_menu"]
-[ext_resource type="PackedScene" uid="uid://c1tcjfc5tncx" path="res://Scenes/Menus/fight_menu.tscn" id="7_menu"]
-[ext_resource type="PackedScene" uid="uid://d55db372y2bn" path="res://Scenes/Menus/post_match_menu.tscn" id="8_menu"]
-[ext_resource type="PackedScene" uid="uid://b4ymahvjt3x5" path="res://Scenes/Menus/item_transfer_menu.tscn" id="9_menu"]
+[ext_resource type="PackedScene" uid="uid://d582maf15627" path="res://Scenes/Menus/Fight Menu/pre_fight_menu.tscn" id="6_menu"]
+[ext_resource type="PackedScene" uid="uid://c1tcjfc5tncx" path="res://Scenes/Menus/Fight Menu/fight_menu.tscn" id="7_menu"]
+[ext_resource type="PackedScene" uid="uid://d55db372y2bn" path="res://Scenes/Menus/Fight Menu/post_match_menu.tscn" id="8_menu"]
+[ext_resource type="PackedScene" uid="uid://b4ymahvjt3x5" path="res://Scenes/Menus/Fight Menu/item_transfer_menu.tscn" id="9_menu"]
 [ext_resource type="Script" uid="uid://c4kbsl1dem3nu" path="res://Scripts/Components/keyboard_slide.gd" id="10_kbslide"]
 [ext_resource type="PackedScene" uid="uid://b5a4p4ghthl5r" path="res://Scenes/Menus/main_menu.tscn" id="11_menu"]
-[ext_resource type="PackedScene" uid="uid://dc4xct64fe6kh" path="res://Scenes/Menus/fight_mode_menu.tscn" id="12_menu"]
+[ext_resource type="PackedScene" uid="uid://dc4xct64fe6kh" path="res://Scenes/Menus/Fight Menu/fight_mode_menu.tscn" id="12_menu"]
+[ext_resource type="PackedScene" uid="uid://g5df3radceu0" path="res://Scenes/Menus/Inventory Menu/inventory_menu.tscn" id="12_rfjv2"]
 
 [node name="Game" type="Node2D" unique_id=1076262781]
 
@@ -51,6 +52,9 @@ visible = false
 visible = false
 
 [node name="ItemTransferMenu" parent="CanvasLayer" unique_id=217506046 instance=ExtResource("9_menu")]
+visible = false
+
+[node name="InventoryMenu" parent="CanvasLayer" unique_id=1115892375 instance=ExtResource("12_rfjv2")]
 visible = false
 
 [node name="KeyboardSlide" type="Node" parent="." unique_id=731904514 node_paths=PackedStringArray("layer")]

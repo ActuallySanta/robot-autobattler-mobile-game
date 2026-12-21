@@ -16,9 +16,11 @@ static func generate_random_attachment() -> AttachmentWeapon:
 	return generate_set_rarity_attachment(ItemDropManager.get_rarity())
 
 ## Returns a weapon of rarity [param _rarity] with a random name.
+## It is also added to the inventory.
 static func generate_set_rarity_attachment(_rarity : ItemDropManager.Rarity) -> AttachmentWeapon:
 	var _attachment := AttachmentWeapon.new()
 	_attachment.rarity = _rarity
 	_attachment.name = _attachment.attachment_names.pick_random()
 	_attachment.add_random_prefixes()
+	InventoryManager.add_item_to_inventory(_attachment)
 	return _attachment

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://g5df3radceu0"]
+
+[ext_resource type="Script" uid="uid://bw4e4qm2je4f3" path="res://Scripts/Menus/Inventory Menu/inventory_menu.gd" id="1_5pv5i"]
+
+[node name="InventoryMenu" type="Control" unique_id=1115892375]
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_5pv5i")
+
+[node name="Content" type="VBoxContainer" parent="." unique_id=284720054]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Content" unique_id=639542248]
+layout_mode = 2
+text = "INVENTORY"
+
+[node name="Item Container" type="GridContainer" parent="Content" unique_id=1374654038]
+layout_mode = 2

@@ -39,7 +39,8 @@ func _init(_name: String, _attachments : AttachmentLoadout) -> void:
 ## Sets every stat to the total bonus from the attachments. A stat that no attachment raises is 0,
 ## with two exceptions: a chassis keeps health at [constant AttachmentChassis.MINIMUM_HEALTH] or more,
 ## and a cortex keeps accuracy at its personality's [constant AttachmentCortex.MINIMUM_ACCURACY] or more.
-## Call it after changing [member attachments]. It also restores health lost in a fight.
+## Call it after changing [member attachments]. It also restores health lost in a fight,
+## and sets [member Attachment.attached_robot] to this robot on every equipped attachment.
 func calculate_stats() -> void:
 	var _equipped : Array[Attachment] = [attachments.cortex, attachments.chassis, attachments.movement]
 	_equipped.append_array(attachments.weapons)
@@ -48,6 +49,7 @@ func calculate_stats() -> void:
 	for _attachment in _equipped:
 		#Skip empty slots
 		if(not _attachment): continue
+		_attachment.attached_robot = self
 		for _stat in _attachment.stat_effects:
 			_totals[_stat] = _totals.get(_stat, 0) + _attachment.stat_effects[_stat]
 	
@@ -60,6 +62,77 @@ func calculate_stats() -> void:
 	if(attachments.cortex):
 		accuracy = maxi(accuracy, attachments.cortex.get_minimum_accuracy())
 	speed = _totals.get(AffectedStat.SPEED, 0)
+
+## Puts [param _attachment] on this robot, in the slot for its type, sets its
+## [member Attachment.attached_robot] to this robot and recalculates stats with [method calculate_stats].
+## If the slot already holds an attachment, that one is unequipped first and stays in the inventory.
+## If [param _attachment] is on another robot, it is unequipped from that robot first.
+## Weapons: [param _weapon_slot_index] picks which weapon to replace. Leave it at -1 to add the weapon
+## in a free slot; with all [constant AttachmentLoadout.WEAPON_COUNT] slots full, nothing changes.
+## Returns false, and changes nothing, if the attachment is already on this robot, has no slot type
+## (a plain [Attachment]), or there is no free weapon slot.
+## Example: [code]GameManager.own_bot.equip_attachment(InventoryManager.items[0])[/code]
+func equip_attachment(_attachment : Attachment, _weapon_slot_index : int = -1) -> bool:
+	if(not _attachment or _attachment.attached_robot == self): return false
+
+	#Find what the attachment would replace, and refuse before changing anything
+	var _replaced : Attachment = null
+	if(_attachment is AttachmentCortex):
+		_replaced = attachments.cortex
+	elif(_attachment is AttachmentChassis):
+		_replaced = attachments.chassis
+	elif(_attachment is AttachmentMovementEnabler):
+		_replaced = attachments.movement
+	elif(_attachment is AttachmentWeapon):
+		if(_weapon_slot_index >= 0 and _weapon_slot_index < attachments.weapons.size()):
+			_replaced = attachments.weapons[_weapon_slot_index]
+		elif(attachments.weapons.size() >= AttachmentLoadout.WEAPON_COUNT):
+			return false
+	else:
+		return false
+
+	if(_attachment.attached_robot):
+		_attachment.attached_robot.unequip_attachment(_attachment)
+	if(_replaced):
+		_replaced.attached_robot = null
+
+	if(_attachment is AttachmentCortex):
+		attachments.cortex = _attachment
+	elif(_attachment is AttachmentChassis):
+		attachments.chassis = _attachment
+	elif(_attachment is AttachmentMovementEnabler):
+		attachments.movement = _attachment
+	elif(_replaced):
+		attachments.weapons[attachments.weapons.find(_replaced)] = _attachment
+	else:
+		attachments.weapons.append(_attachment)
+
+	calculate_stats()
+	return true
+
+## Takes [param _attachment] off this robot: empties its slot, sets its
+## [member Attachment.attached_robot] to null and recalculates stats with [method calculate_stats].
+## The attachment stays in the inventory.
+## Returns false, and changes nothing, if the attachment isn't equipped on this robot.
+## Example: [code]GameManager.own_bot.unequip_attachment(GameManager.own_bot.attachments.weapons[0])[/code]
+func unequip_attachment(_attachment : Attachment) -> bool:
+	if(not _attachment): return false
+
+	if(attachments.cortex == _attachment):
+		attachments.cortex = null
+	elif(attachments.chassis == _attachment):
+		attachments.chassis = null
+	elif(attachments.movement == _attachment):
+		attachments.movement = null
+	#The weapons array only accepts weapons, so check the type before searching it
+	elif(_attachment is AttachmentWeapon and _attachment in attachments.weapons):
+		attachments.weapons.erase(_attachment)
+	else:
+		return false
+
+	_attachment.attached_robot = null
+	calculate_stats()
+	return true
 
 
 ## Returns the robot as text values, so it can be sent to the other player.
