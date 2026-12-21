@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!-- Finds out why an iPhone doesn't open its keyboard for Godot's web text fields.
+     Test 1 copies what Godot 4.8 does (platform/web/js/libs/library_godot_display.js and
+     library_godot_input.js). Every later test changes one thing. Temporary: delete once fixed. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Keyboard test</title>
+<style>
+html, body, #canvas { margin: 0; padding: 0; border: 0; }
+body { color: white; background-color: black; overflow: hidden; touch-action: none; }
+#canvas { display: block; }
+#canvas:focus { outline: none; }
+#plain { position: absolute; left: 10%; width: 80%; top: 45%; height: 48px; font-size: 20px; box-sizing: border-box; display: none; z-index: 2; }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<input id="plain" placeholder="Tap here" autocomplete="off">
+<script>
+// What each test changes compared with Godot. The defaults are Godot's behaviour.
+const TESTS = [
+	{ name: 'Same as Godot' },
+	{ name: 'Field never hidden or disabled', keepReady: true },
+	{ name: 'No canvas focus on touch', skipCanvasFocus: true },
+	{ name: 'Touches not cancelled', skipPreventDefault: true },
+	{ name: 'Field in front of the canvas', inFront: true },
+	{ name: 'Focus on click, not on touch end', useClick: true },
+	{ name: 'Ordinary text field', plain: true },
+];
+const KEYBOARD_WAIT = 1300; // Time for the keyboard to slide in, in milliseconds.
+const CLOSE_WAIT = 1000; // Time for it to slide out again.
+const MIN_KEYBOARD_HEIGHT = 100; // A smaller change is a browser bar, not a keyboard.
+
+const canvas = document.getElementById('canvas');
+const plain = document.getElementById('plain');
+const width = window.innerWidth;
+const height = window.innerHeight;
+const results = [];
+let testIndex = 0;
+let isMeasuring = false;
+let baseHeight = 0;
+let field = null;
+
+const getViewHeight = () => (window.visualViewport ? window.visualViewport.height : window.innerHeight);
+
+function draw(lines) {
+	const scale = window.devicePixelRatio || 1;
+	canvas.width = width * scale;
+	canvas.height = height * scale;
+	canvas.style.width = `${width}px`;
+	canvas.style.height = `${height}px`;
+	const context = canvas.getContext('2d');
+	context.scale(scale, scale);
+	context.fillStyle = '#171c26';
+	context.fillRect(0, 0, width, height);
+	context.fillStyle = 'white';
+	let y = 50;
+	for (const [text, size] of lines) {
+		context.font = `${size}px sans-serif`;
+		let line = '';
+		for (const word of text.split(' ')) {
+			if (context.measureText(line + word).width > width - 32) {
+				context.fillText(line, 16, y);
+				y += size * 1.35;
+				line = '';
+			}
+			line += `${word} `;
+		}
+		context.fillText(line, 16, y);
+		y += size * 1.7;
+	}
+}
+
+function createField(test) {
+	if (field) field.remove();
+	field = document.createElement('input');
+	Object.assign(field.style, {
+		display: 'none', position: 'absolute', zIndex: '-1', background: 'transparent', padding: '0px', margin: '0px',
+		overflow: 'hidden', border: '0px', outline: 'none', left: '0px', top: '0px', width: `${width}px`, height: `${height}px`,
+	});
+	field.disabled = true;
+	const created = field;
+	if (test.keepReady) {
+		field.disabled = false;
+		field.style.display = 'block';
+	} else {
+		field.addEventListener('blur', () => {
+			created.style.display = 'none';
+			created.disabled = true;
+		});
+	}
+	if (test.inFront) Object.assign(field.style, { zIndex: '1', opacity: '0', pointerEvents: 'none' });
+	canvas.insertAdjacentElement('beforebegin', field);
+}
+
+function openField(test) {
+	if (!test.keepReady) {
+		field.blur();
+		field.style.display = 'none';
+		field.disabled = false;
+		field.value = '';
+		field.style.display = 'block';
+	}
+	field.focus();
+	field.setSelectionRange(0, 0);
+	measure(field);
+}
+
+function startTest() {
+	isMeasuring = false;
+	if (testIndex >= TESTS.length) {
+		showResults();
+		return;
+	}
+	const test = TESTS[testIndex];
+	createField(test);
+	plain.style.display = test.plain ? 'block' : 'none';
+	draw([[`Test ${testIndex + 1} of ${TESTS.length}`, 28], [test.name, 20],
+		[test.plain ? 'Tap the white box once, then wait.' : 'Tap anywhere once, then wait.', 20]]);
+}
+
+function measure(expectedField) {
+	if (isMeasuring) return;
+	isMeasuring = true;
+	setTimeout(() => {
+		const keyboardHeight = Math.round(baseHeight - getViewHeight());
+		results.push({
+			name: TESTS[testIndex].name,
+			opened: keyboardHeight >= MIN_KEYBOARD_HEIGHT,
+			focused: document.activeElement === expectedField,
+			keyboardHeight,
+		});
+		document.activeElement.blur();
+		testIndex += 1;
+		draw([['Wait...', 28]]);
+		plain.style.display = 'none';
+		setTimeout(startTest, CLOSE_WAIT);
+	}, KEYBOARD_WAIT);
+}
+
+function showResults() {
+	const isInstalled = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+	window.testResults = results;
+	draw([['Done: take a screenshot', 24],
+		...results.map((result, index) => [
+			`${index + 1}. ${result.opened ? 'OPENED' : 'no keyboard'}: ${result.name} (focus ${result.focused ? 'yes' : 'no'}, ${result.keyboardHeight}px)`, 15]),
+		[`Installed app: ${isInstalled ? 'yes' : 'no'}`, 13], [navigator.userAgent, 12]]);
+}
+
+const isActive = () => !isMeasuring && testIndex < TESTS.length && !TESTS[testIndex].plain;
+
+canvas.addEventListener('touchstart', (event) => {
+	const test = TESTS[testIndex] || {};
+	if (isActive()) {
+		baseHeight = getViewHeight();
+		if (!test.skipCanvasFocus) canvas.focus();
+	}
+	if (!test.skipPreventDefault && !test.useClick && event.cancelable) event.preventDefault();
+}, { passive: false });
+canvas.addEventListener('touchend', (event) => {
+	const test = TESTS[testIndex] || {};
+	if (isActive() && !test.useClick) openField(test);
+	if (!test.skipPreventDefault && !test.useClick && event.cancelable) event.preventDefault();
+}, { passive: false });
+canvas.addEventListener('click', () => {
+	if (isActive() && TESTS[testIndex].useClick) openField(TESTS[testIndex]);
+});
+plain.addEventListener('touchstart', () => { baseHeight = getViewHeight(); }, { passive: true });
+plain.addEventListener('focus', () => {
+	if (!baseHeight) baseHeight = getViewHeight();
+	measure(plain);
+});
+
+startTest();
+</script>
+</body>
+</html>
