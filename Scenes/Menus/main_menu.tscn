@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://cgr81ymri230u" path="res://Visual/Icons/Attachments/power_axe.svg" id="11_icon"]
 [ext_resource type="Texture2D" uid="uid://cjiv1oi21a2vt" path="res://Visual/Icons/Attachments/kevlar_chassis.svg" id="12_icon"]
 [ext_resource type="Texture2D" uid="uid://cgu5hwes10un8" path="res://Visual/Icons/Attachments/tank_treads.svg" id="13_icon"]
+[ext_resource type="PackedScene" uid="uid://b1tsr3ad0utq7" path="res://Scenes/Components/bits_readout.tscn" id="14_bitsre"]
 
 [node name="MainMenu" type="Control" unique_id=647618720]
 layout_mode = 3
@@ -51,12 +52,16 @@ theme_override_constants/margin_bottom = 48
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="NamePanel" type="PanelContainer" parent="Margin/Content" unique_id=926808693]
+[node name="HBoxContainer" type="HBoxContainer" parent="Margin/Content" unique_id=1550459738]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="NamePanel" type="PanelContainer" parent="Margin/Content/HBoxContainer" unique_id=926808693]
 custom_minimum_size = Vector2(520, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="RobotName" type="LineEdit" parent="Margin/Content/NamePanel" unique_id=298916032]
+[node name="RobotName" type="LineEdit" parent="Margin/Content/HBoxContainer/NamePanel" unique_id=298916032]
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
 text = "Robot Name"
@@ -64,6 +69,10 @@ placeholder_text = "Robot Name"
 alignment = 1
 max_length = 20
 flat = true
+
+[node name="BitsReadout" parent="Margin/Content/HBoxContainer" unique_id=958316402 instance=ExtResource("14_bitsre")]
+layout_mode = 2
+size_flags_horizontal = 8
 
 [node name="BotArea" type="CenterContainer" parent="Margin/Content" unique_id=1132607798]
 layout_mode = 2
@@ -519,7 +528,7 @@ script = ExtResource("5_buildi")
 visible = false
 layout_mode = 1
 
-[connection signal="editing_toggled" from="Margin/Content/NamePanel/RobotName" to="." method="_on_robot_name_editing_toggled"]
+[connection signal="editing_toggled" from="Margin/Content/HBoxContainer/NamePanel/RobotName" to="." method="_on_robot_name_editing_toggled"]
 [connection signal="page_changed" from="Margin/Content/BotArea/BotView/Carousel" to="." method="_on_carousel_page_changed"]
 [connection signal="slot_pressed" from="Margin/Content/BotArea/BotView/CortexPanel/SlotButton" to="." method="_on_slot_button_slot_pressed"]
 [connection signal="slot_pressed" from="Margin/Content/BotArea/BotView/Weapon1Panel/SlotButton" to="." method="_on_slot_button_slot_pressed"]

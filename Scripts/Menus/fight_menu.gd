@@ -38,6 +38,7 @@ func generate_action_entry(_contents:String):
 ## [param player_won] is the result for this player: the opponent gets the opposite one.
 ## On the client, the fight ends once the host confirms it. Does nothing if no fight is running.
 ## The Surrender button passes false.
+## The winner gets [constant InventoryManager.FIGHT_WIN_BITS] bits.
 func finish_fight(player_won: bool) -> void:
 	if not _fight_running: return
 	
@@ -165,6 +166,9 @@ func _describe_counterattack(_counterattack: Dictionary, _attacker: Robot, _defe
 func _end_fight(player_won: bool) -> void:
 	_fight_running = false
 	round_timer.stop()
+	# Runs once per fight on each device, so only the winner is paid, and only once.
+	if player_won:
+		InventoryManager.add_bits(InventoryManager.FIGHT_WIN_BITS)
 	fight_finished.emit(player_won)
 
 

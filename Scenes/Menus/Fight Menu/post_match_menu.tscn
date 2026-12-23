@@ -3,8 +3,9 @@
 [ext_resource type="Theme" uid="uid://d060ni3uxl0t" path="res://Themes/menu_theme.tres" id="1_menuth"]
 [ext_resource type="Script" uid="uid://cwkydny6p17p" path="res://Scripts/Menus/result_menu.gd" id="2_result"]
 [ext_resource type="PackedScene" uid="uid://btvkpows3d3y" path="res://Scenes/Components/robot_victory.tscn" id="3_robotv"]
+[ext_resource type="Texture2D" uid="uid://buefhyvxxkwtc" path="res://Visual/Icons/Currency/bits.svg" id="4_bits"]
 
-[node name="PostMatchMenu" type="Control" unique_id=15413050 node_paths=PackedStringArray("win_nodes", "lose_nodes")]
+[node name="PostMatchMenu" type="Control" unique_id=15413050 node_paths=PackedStringArray("win_nodes", "lose_nodes", "bits_reward_label")]
 script = ExtResource("2_result")
 layout_mode = 3
 anchors_preset = 15
@@ -13,8 +14,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_menuth")
-win_nodes = [NodePath("Margin/Content/HeaderPanel/WinHeader"), NodePath("Margin/Content/WinnerSlot/YourBot")]
+win_nodes = [NodePath("Margin/Content/HeaderPanel/WinHeader"), NodePath("Margin/Content/WinnerSlot/YourBot"), NodePath("Margin/Content/BitsReward")]
 lose_nodes = [NodePath("Margin/Content/HeaderPanel/LoseHeader"), NodePath("Margin/Content/WinnerSlot/OpponentBot")]
+bits_reward_label = NodePath("Margin/Content/BitsReward/Content/Text")
 
 [node name="Background" type="ColorRect" parent="." unique_id=2057267660]
 layout_mode = 1
@@ -72,6 +74,29 @@ layout_mode = 2
 visible = false
 modulate = Color(1, 0.55, 0.5, 1)
 layout_mode = 2
+
+[node name="BitsReward" type="PanelContainer" parent="Margin/Content" unique_id=1573920684]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Content" type="HBoxContainer" parent="Margin/Content/BitsReward" unique_id=684102957]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Margin/Content/BitsReward/Content" unique_id=2017845533]
+self_modulate = Color(0.95, 0.76, 0.3, 1)
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_bits")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="Margin/Content/BitsReward/Content" unique_id=339571806]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "You got {bits} bits!"
 
 [node name="StatsPanel" type="PanelContainer" parent="Margin/Content" unique_id=1638233897]
 layout_mode = 2

@@ -72,7 +72,7 @@ func _on_slot_items_popup_item_confirmed(attachment: Attachment, slot: Attachmen
 # Shown for a slot without an attachment.
 const EMPTY_SLOT_TEXT : String = "None"
 
-@onready var _robot_name: LineEdit = $Margin/Content/NamePanel/RobotName
+@onready var _robot_name: LineEdit = $Margin/Content/HBoxContainer/NamePanel/RobotName
 
 @onready var _carousel: BotCarousel = $Margin/Content/BotArea/BotView/Carousel
 @onready var _page_label: Label = $Margin/Content/BotArea/BotView/PageLabel
