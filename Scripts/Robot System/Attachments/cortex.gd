@@ -19,6 +19,8 @@ const MINIMUM_ACCURACY : Dictionary[Personality,int] = {
 
 var curr_personality : Personality
 
+var action_weights : ActionWeightTable
+
 func _init() -> void:
 	curr_personality = Personality[Personality.keys().pick_random()]
 	
@@ -32,7 +34,21 @@ func _init() -> void:
 		Personality.UNPREDICTABLE:
 			name = "Rogue Cortex"
 	
+	update_action_weights()
 	update_icon()
+
+## Sets [member action_weights] to match [member curr_personality].
+## Call it after changing the personality.
+func update_action_weights() -> void:
+	match curr_personality:
+		Personality.AGGRESSIVE:
+			action_weights = ActionWeightTable.new(1,1,2)
+		Personality.DEFENSIVE:
+			action_weights = ActionWeightTable.new(2,1,1)
+		Personality.EVASIVE:
+			action_weights = ActionWeightTable.new(1,2,1)
+		Personality.UNPREDICTABLE:
+			action_weights = ActionWeightTable.new(1,1,1)
 
 ## Returns a cortex with a random rarity and a random personality, which decides its name.
 static func generate_random_attachment() -> AttachmentCortex:
@@ -59,3 +75,4 @@ func attachment_to_dict() -> Dictionary:
 func load_from_dict(_dict : Dictionary) -> void:
 	super(_dict)
 	curr_personality = int(_dict.get("personality", curr_personality)) as Personality
+	update_action_weights()

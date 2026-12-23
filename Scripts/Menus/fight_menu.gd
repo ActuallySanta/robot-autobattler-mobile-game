@@ -107,6 +107,8 @@ func _fight_round() -> void:
 		finish_fight(false)
 		return
 	
+	
+	
 	#The faster bot attacks first
 	var _first : Robot = _own_fighter
 	var _second : Robot = _opponent_fighter
@@ -115,23 +117,49 @@ func _fight_round() -> void:
 		_second = _own_fighter
 	
 	_do_attack(_first, _second)
-	#A destroyed bot can't attack back. The next round ends the fight.
-	if(_second.health > 0):
+	#A destroyed bot can't act, and a counterattack can destroy the first bot. The next round ends the fight.
+	if(_first.health > 0 and _second.health > 0):
 		_do_attack(_second, _first)
 
 
 ## Makes one attack and logs it for both players.
 func _do_attack(_attacker: Robot, _defender: Robot) -> void:
-	var _result : Dictionary = _attacker.attack_bot(_defender)
+	var _result : Dictionary = _attacker.do_action(_defender)
 	
-	var entry : String = "%s attacked %s" % [_attacker.name, _defender.name]
-	if(_result["attack_landed"]):
-		entry += " and the attack landed! Dealt %d damage, %d health left." % [_result["damage_taken"], _defender.health]
-	else:
-		entry += " and the attack missed!"
+	var entry : String = ""
 	
+	match _result["action"]:
+		"attack":
+			entry = "%s attacked %s" % [_attacker.name, _defender.name]
+			if(_result["attack_blocked"]):
+				entry += " but %s blocked! Dealt %d damage, %d health left." % [_defender.name, _result["damage_taken"], _defender.health]
+				entry += _describe_counterattack(_result["counterattack"], _attacker, _defender)
+			elif(_result["attack_landed"]):
+				entry += " and the attack landed! Dealt %d damage, %d health left." % [_result["damage_taken"], _defender.health]
+			elif(_result["attack_dodged"]):
+				entry += " but %s dodged!" % _defender.name
+			else:
+				entry += " and the attack missed!"
+		"dodge":
+			entry = "%s gets ready to dodge the next attack!" % _attacker.name
+		"block":
+			entry = "%s braces to block the next hit!" % _attacker.name
 	generate_action_entry(entry)
 	round_complete.emit(entry)
+
+
+## Returns the log text for the strike a blocking bot answers with, or "" if there was none.
+## [param _attacker] is the bot that made the first attack, and [param _defender] the one striking back.
+func _describe_counterattack(_counterattack: Dictionary, _attacker: Robot, _defender: Robot) -> String:
+	if(_counterattack.is_empty()): return ""
+	
+	if(_counterattack["attack_dodged"]):
+		return " %s struck back, but %s dodged!" % [_defender.name, _attacker.name]
+	if(not _counterattack["attack_landed"]):
+		return " %s struck back and missed!" % _defender.name
+	
+	var _verb : String = "blocked" if _counterattack["attack_blocked"] else "was hit"
+	return " %s struck back and %s %s! Dealt %d damage, %d health left." % [_defender.name, _attacker.name, _verb, _counterattack["damage_taken"], _attacker.health]
 
 
 func _end_fight(player_won: bool) -> void:

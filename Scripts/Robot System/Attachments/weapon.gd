@@ -1,6 +1,9 @@
 extends Attachment
 class_name AttachmentWeapon
 
+## The attack power every weapon gives, on top of its rarity value.
+const BASE_ATTACK_POWER : int = 2
+
 func _init() -> void:
 	attachment_names = [
 		"Electro Sword",
@@ -10,6 +13,14 @@ func _init() -> void:
 		"Power Axe",
 		"Acid Gauntlet"
 	]
+
+## Recalculates [member Attachment.stat_effects] like every attachment, then adds this type's own attack power:
+## [constant BASE_ATTACK_POWER] plus the rarity value. Attack power from prefixes is added on top.
+func calculate_stat_addition() -> Dictionary[Robot.AffectedStat,int]:
+	super()
+	var _prefix_attack_power : int = stat_effects.get(Robot.AffectedStat.ATTACK_POWER, 0)
+	stat_effects[Robot.AffectedStat.ATTACK_POWER] = BASE_ATTACK_POWER + rarity_values[rarity] + _prefix_attack_power
+	return stat_effects
 
 ## Returns a weapon with a random rarity and a random name.
 static func generate_random_attachment() -> AttachmentWeapon:

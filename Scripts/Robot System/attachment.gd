@@ -10,6 +10,7 @@ enum Prefixes{
 	QUICK,
 	DURABLE,
 	PRECISE,
+	SLIPPERY,
 }
 
 ## The asset for each prefix, in Resources/Attachment System/Prefixes.
@@ -20,6 +21,7 @@ const PREFIX_PATHS : Dictionary[Prefixes,String] = {
 	Prefixes.QUICK: "uid://c78s2raeqjb4l",
 	Prefixes.DURABLE: "uid://cvbe2t641xbnn",
 	Prefixes.PRECISE: "uid://dsxspvatkucav",
+	Prefixes.SLIPPERY: "uid://dslpq3ry7fxm2",
 }
 
 ## The asset that pairs each attachment name with its icon.

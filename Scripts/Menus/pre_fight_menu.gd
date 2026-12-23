@@ -39,24 +39,28 @@ func populate_stats():
 	Attack Power: %d \n
 	Armor: %d \n
 	Accuracy: %d \n
-	Speed: %d
+	Speed: %d \n
+	Dodge: %d
 	" % [GameManager.own_bot.health,
 	GameManager.own_bot.attack_power,
 	GameManager.own_bot.armor, 
 	GameManager.own_bot.accuracy, 
-	GameManager.own_bot.speed]
+	GameManager.own_bot.speed,
+	GameManager.own_bot.dodge]
 	
 	opponent_stats.text = "
 	Health: %d \n
 	Attack Power: %d \n
 	Armor: %d \n
 	Accuracy: %d \n
-	Speed: %d
+	Speed: %d \n
+	Dodge: %d
 	" % [GameManager.opponent_bot.health,
 	GameManager.opponent_bot.attack_power,
 	GameManager.opponent_bot.armor, 
 	GameManager.opponent_bot.accuracy, 
-	GameManager.opponent_bot.speed]
+	GameManager.opponent_bot.speed,
+	GameManager.opponent_bot.dodge]
 	pass
 #endregion
 

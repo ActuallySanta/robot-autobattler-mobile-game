@@ -57,6 +57,7 @@ func refresh_bot() -> void:
 	_armor_value.text = str(bot.armor)
 	_accuracy_value.text = str(bot.accuracy)
 	_speed_value.text = str(bot.speed)
+	_dodge_value.text = str(bot.dodge)
 
 
 func _on_slot_items_popup_item_confirmed(attachment: Attachment, slot: AttachmentLoadout.Slot) -> void:
@@ -89,6 +90,7 @@ const EMPTY_SLOT_TEXT : String = "None"
 @onready var _armor_value: Label = $Margin/Content/StatsPanel/Stats/Armor/Value
 @onready var _accuracy_value: Label = $Margin/Content/StatsPanel/Stats/Accuracy/Value
 @onready var _speed_value: Label = $Margin/Content/StatsPanel/Stats/Speed/Value
+@onready var _dodge_value: Label = $Margin/Content/StatsPanel/Stats/Dodge/Value
 
 
 func _ready() -> void:

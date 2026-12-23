@@ -1,9 +1,24 @@
 extends Resource
 class_name Robot
 
-## The least damage a landed attack can do, however high the defender's armor is.
-## Keeps two heavily armored bots from fighting forever.
+## The least damage a landed attack can do, even with no attack power.
 const MIN_HIT_DAMAGE : int = 1
+
+## The share of the attacker's attack power that always gets through armor, rounded up.
+## Keeps two heavily armored bots from fighting forever.
+const MIN_HIT_POWER_SHARE : float = 0.2
+
+## The highest [member dodge] can go, so fights still end.
+const MAX_DODGE : int = 60
+
+## How many times higher the dodge chance is after the Dodge action.
+const DODGE_ACTION_MULTIPLIER : int = 2
+
+## The highest dodge chance after the Dodge action.
+const MAX_DODGE_ACTION_CHANCE : int = 90
+
+## The share of a hit's damage that still gets through a block, rounded up.
+const BLOCK_DAMAGE_SHARE : float = 0.5
 
 var name : String
 
@@ -20,12 +35,27 @@ var accuracy:int:
 	get: return accuracy
 var speed : int
 
+## Percent chance to avoid an attack that would have hit, clamped to [constant MAX_DODGE].
+var dodge : int:
+	set(val):
+		dodge = clampi(val,0,MAX_DODGE)
+
+## True after the Dodge action, until the next attack against this robot or its next action.
+## While true, [method get_dodge_chance] is higher.
+var is_dodging : bool = false
+
+## True after the Block action, until a hit lands on this robot. That hit does less damage
+## ([constant BLOCK_DAMAGE_SHARE]), and this robot strikes back.
+var is_blocking : bool = false
+
+## Prefix assets save these as numbers, so add new ones at the end.
 enum AffectedStat{
 	HEALTH,
 	ATTACK_POWER,
 	ARMOR,
 	ACCURACY,
-	SPEED
+	SPEED,
+	DODGE,
 }
 
 var attachments : AttachmentLoadout
@@ -62,6 +92,7 @@ func calculate_stats() -> void:
 	if(attachments.cortex):
 		accuracy = maxi(accuracy, attachments.cortex.get_minimum_accuracy())
 	speed = _totals.get(AffectedStat.SPEED, 0)
+	dodge = _totals.get(AffectedStat.DODGE, 0)
 
 ## Puts [param _attachment] on this robot, in the slot for its type, sets its
 ## [member Attachment.attached_robot] to this robot and recalculates stats with [method calculate_stats].
@@ -135,55 +166,100 @@ func unequip_attachment(_attachment : Attachment) -> bool:
 	return true
 
 
-## Returns the robot as text values, so it can be sent to the other player.
-## "attachments" holds the whole loadout as JSON. Read it back with [method robot_from_dict].
-## Stats are left out, because they are calculated from the attachments.
-func robot_to_dict()->Dictionary[String,String]:
-	#Return an empty dict as a default
-	var _dict : Dictionary[String,String] = {}
-	
-	_dict["name"] = name
-	
-	#Empty slots are left out
-	var _loadout_dict : Dictionary = {"weapons": []}
-	if(attachments.cortex):
-		_loadout_dict["cortex"] = attachments.cortex.attachment_to_dict()
-	if(attachments.chassis):
-		_loadout_dict["chassis"] = attachments.chassis.attachment_to_dict()
-	for _weapon in attachments.weapons:
-		_loadout_dict["weapons"].append(_weapon.attachment_to_dict())
-	if(attachments.movement):
-		_loadout_dict["movement"] = attachments.movement.attachment_to_dict()
-	_dict["attachments"] = JSON.stringify(_loadout_dict)
-	
-	return _dict
-
-## Returns a separate robot with the same stats and attachments, so changing one doesn't change the other.
-func copy()->Robot:
-	var _copy := Robot.robot_from_dict(robot_to_dict())
-	#Health can be lower than what the attachments give, after taking damage
-	_copy.health = health
-	return _copy
-
+#region Actions
 ##Do an attack with this robot as the attack and the opponent as the defender.
 ## A landed attack lowers [param _opponent]'s health, down to 0 at most.
+## Accuracy is rolled first. If the attack would hit, [param _opponent] can still dodge it.
+## Either way, it uses up [param _opponent]'s Dodge action.
+## A landed attack on a blocking [param _opponent] does less damage and ends the block. If
+## [param _opponent] survives, it strikes back with an attack of its own, which can lower this robot's health.
+## [param _is_counterattack] is true for that strike, so it can't be answered with another one.
 ## Returns a dictionary with the results of the attack:
-## "attack_landed" (bool) and "damage_taken" (int)
-func attack_bot(_opponent:Robot)->Dictionary:
+## "action" ("attack"), "attack_landed" (bool), "attack_dodged" (bool), "attack_blocked" (bool),
+## "damage_taken" (int) and "counterattack" (the same kind of dictionary, or empty if there was none)
+func attack_bot(_opponent:Robot, _is_counterattack : bool = false)->Dictionary:
 	
 	var _results : Dictionary = {}
 	
+	_results["action"] = "attack"
+	
 	var _hit : bool = randi_range(0,100) < accuracy
 	
-	if(_hit):
+	var _dodged : bool = _hit and randi_range(1,100) <= _opponent.get_dodge_chance()
+	_opponent.is_dodging = false
+	_results["attack_dodged"] = _dodged
+	_results["attack_blocked"] = false
+	_results["counterattack"] = {}
+	
+	if(_hit and not _dodged):
 		_results["attack_landed"] = true
-		_results["damage_taken"] = maxi(attack_power-_opponent.armor, MIN_HIT_DAMAGE)
+		_results["damage_taken"] = get_hit_damage(_opponent)
+		if(_opponent.is_blocking):
+			_opponent.is_blocking = false
+			_results["attack_blocked"] = true
+			_results["damage_taken"] = ceili(_results["damage_taken"] * BLOCK_DAMAGE_SHARE)
 		_opponent.health = maxi(_opponent.health-_results["damage_taken"], 0)
+		
+		if(_results["attack_blocked"] and not _is_counterattack and _opponent.health > 0):
+			_results["counterattack"] = _opponent.attack_bot(self, true)
 	else:
 		_results["attack_landed"] = false
 		_results["damage_taken"] = 0
 	return _results
+
+## Does the Block action: weakens the next hit that lands on this robot and answers it with a
+## counterattack, by setting [member is_blocking]. Returns a dictionary with "action" set to "block".
+func block_bot(_opponent:Robot)->Dictionary:
+	is_blocking = true
 	
+	var _results : Dictionary = {}
+	
+	_results["action"] = "block"
+	
+	return _results
+
+## Returns the damage a landed attack does to [param _opponent]: attack power minus armor,
+## but at least [constant MIN_HIT_POWER_SHARE] of attack power and [constant MIN_HIT_DAMAGE].
+func get_hit_damage(_opponent:Robot) -> int:
+	var _least_damage : int = maxi(ceili(attack_power * MIN_HIT_POWER_SHARE), MIN_HIT_DAMAGE)
+	return maxi(attack_power - _opponent.armor, _least_damage)
+
+## Returns the percent chance to avoid an attack right now: [member dodge], or
+## [constant DODGE_ACTION_MULTIPLIER] times that after the Dodge action,
+## up to [constant MAX_DODGE_ACTION_CHANCE].
+func get_dodge_chance() -> int:
+	if(not is_dodging): return dodge
+	return mini(dodge * DODGE_ACTION_MULTIPLIER, MAX_DODGE_ACTION_CHANCE)
+
+## Does the Dodge action: raises this robot's dodge chance against the next attack, by setting
+## [member is_dodging]. Returns a dictionary with "action" set to "dodge".
+func dodge_bot(_opponent:Robot)->Dictionary:
+	is_dodging = true
+	
+	var _results : Dictionary = {}
+	
+	_results["action"] = "dodge"
+	
+	return _results
+
+## Does one random action against [param _opponent], picked with the cortex's action weights.
+## Ends a Dodge action from this robot's last turn. Returns the action's results.
+func do_action(_opponent : Robot)->Dictionary:
+	is_dodging = false
+	var action : ActionWeightTable.Actions = attachments.cortex.action_weights._get_action()
+	
+	match action:
+		ActionWeightTable.Actions.ATTACK:
+			return attack_bot(_opponent)
+		ActionWeightTable.Actions.DODGE:
+			return dodge_bot(_opponent)
+		ActionWeightTable.Actions.BLOCK:
+			return block_bot(_opponent)
+	
+	return {}
+#endregion
+
+#region Robot Generators
 ## Generate a robot with a random name and attachments for testing. Its stats come from the attachments
 static func generate_random() ->Robot:
 	return Robot.new("ROBOT " + str(randi_range(0,100)),AttachmentLoadout.generate_random_loadout())
@@ -224,3 +300,35 @@ static func robot_from_dict(_dict:Dictionary[String,String])->Robot:
 	
 	_bot.calculate_stats()
 	return _bot
+
+
+## Returns the robot as text values, so it can be sent to the other player.
+## "attachments" holds the whole loadout as JSON. Read it back with [method robot_from_dict].
+## Stats are left out, because they are calculated from the attachments.
+func robot_to_dict()->Dictionary[String,String]:
+	#Return an empty dict as a default
+	var _dict : Dictionary[String,String] = {}
+	
+	_dict["name"] = name
+	
+	#Empty slots are left out
+	var _loadout_dict : Dictionary = {"weapons": []}
+	if(attachments.cortex):
+		_loadout_dict["cortex"] = attachments.cortex.attachment_to_dict()
+	if(attachments.chassis):
+		_loadout_dict["chassis"] = attachments.chassis.attachment_to_dict()
+	for _weapon in attachments.weapons:
+		_loadout_dict["weapons"].append(_weapon.attachment_to_dict())
+	if(attachments.movement):
+		_loadout_dict["movement"] = attachments.movement.attachment_to_dict()
+	_dict["attachments"] = JSON.stringify(_loadout_dict)
+	
+	return _dict
+
+## Returns a separate robot with the same stats and attachments, so changing one doesn't change the other.
+func copy()->Robot:
+	var _copy := Robot.robot_from_dict(robot_to_dict())
+	#Health can be lower than what the attachments give, after taking damage
+	_copy.health = health
+	return _copy
+#endregion

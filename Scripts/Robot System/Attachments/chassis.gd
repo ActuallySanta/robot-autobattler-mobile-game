@@ -5,6 +5,9 @@ class_name AttachmentChassis
 ## Health bonuses only show once their total is higher than this.
 const MINIMUM_HEALTH : int = 10
 
+## The armor every chassis gives, on top of its rarity value.
+const BASE_ARMOR : int = 0
+
 func _init() -> void:
 	attachment_names = [
 		"Multi-Threaded Kevlar Chumple",
@@ -12,6 +15,14 @@ func _init() -> void:
 		"X-4500 Smart Cringledingy",
 		"Heavy Plated Modular Egringchidler",
 	]
+
+## Recalculates [member Attachment.stat_effects] like every attachment, then adds this type's own armor:
+## [constant BASE_ARMOR] plus the rarity value. Armor from prefixes is added on top.
+func calculate_stat_addition() -> Dictionary[Robot.AffectedStat,int]:
+	super()
+	var _prefix_armor : int = stat_effects.get(Robot.AffectedStat.ARMOR, 0)
+	stat_effects[Robot.AffectedStat.ARMOR] = BASE_ARMOR + rarity_values[rarity] + _prefix_armor
+	return stat_effects
 
 ## Returns a chassis with a random rarity and a random name.
 static func generate_random_attachment() -> AttachmentChassis:
