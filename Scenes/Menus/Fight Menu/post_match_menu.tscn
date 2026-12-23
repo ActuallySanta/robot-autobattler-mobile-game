@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://btvkpows3d3y" path="res://Scenes/Components/robot_victory.tscn" id="3_robotv"]
 [ext_resource type="Texture2D" uid="uid://buefhyvxxkwtc" path="res://Visual/Icons/Currency/bits.svg" id="4_bits"]
 
-[node name="PostMatchMenu" type="Control" unique_id=15413050 node_paths=PackedStringArray("win_nodes", "lose_nodes", "bits_reward_label")]
+[node name="PostMatchMenu" type="Control" unique_id=15413050 node_paths=PackedStringArray("win_nodes", "lose_nodes", "bits_reward_label", "own_figure", "opponent_figure")]
 script = ExtResource("2_result")
 layout_mode = 3
 anchors_preset = 15
@@ -17,6 +17,8 @@ theme = ExtResource("1_menuth")
 win_nodes = [NodePath("Margin/Content/HeaderPanel/WinHeader"), NodePath("Margin/Content/WinnerSlot/YourBot"), NodePath("Margin/Content/BitsReward")]
 lose_nodes = [NodePath("Margin/Content/HeaderPanel/LoseHeader"), NodePath("Margin/Content/WinnerSlot/OpponentBot")]
 bits_reward_label = NodePath("Margin/Content/BitsReward/Content/Text")
+own_figure = NodePath("Margin/Content/WinnerSlot/YourBot")
+opponent_figure = NodePath("Margin/Content/WinnerSlot/OpponentBot")
 
 [node name="Background" type="ColorRect" parent="." unique_id=2057267660]
 layout_mode = 1

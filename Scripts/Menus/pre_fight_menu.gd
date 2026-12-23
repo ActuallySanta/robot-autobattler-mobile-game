@@ -15,6 +15,10 @@ class_name PreFightMenu
 @onready var opponent_stats: Label = $Margin/Columns/OpponentBot/StatsPanel/Content/Stats
 @onready var opponent_title: Label = $Margin/Columns/OpponentBot/StatsPanel/Content/Title
 
+## The drawings of both bots. Each one is colored with its bot's tint when the screen opens.
+@onready var own_figure: RobotFigure = $Margin/Columns/YourBot/BotButton/Robot
+@onready var opponent_figure: RobotFigure = $Margin/Columns/OpponentBot/BotButton/Robot
+
 @onready var accept_button: Button = $Margin/Columns/Actions/AcceptButton
 ## Shown when the opponent accepted first. Its text is set in the scene.
 @onready var opponent_accepted_label: Label = $Margin/OpponentAcceptedLabel
@@ -74,6 +78,8 @@ func _on_visibility_changed() -> void:
 	opponent_accepted_label.hide()
 	waiting_label.hide()
 	populate_stats()
+	own_figure.show_robot(GameManager.own_bot)
+	opponent_figure.show_robot(GameManager.opponent_bot)
 
 
 func _on_accept_button_pressed() -> void:

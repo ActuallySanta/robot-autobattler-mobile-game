@@ -18,14 +18,23 @@ signal continued
 ## Optional. Tells the winner how many bits they got.
 ## "{bits}" in its text is replaced with [constant InventoryManager.FIGHT_WIN_BITS].
 @export var bits_reward_label: Label
+## Optional. The drawing of the player's bot, colored with its tint.
+@export var own_figure: RobotFigure
+## Optional. The drawing of the opponent's bot, colored with its tint.
+@export var opponent_figure: RobotFigure
 
 
-## Switches to the win or lose version. Doesn't open the screen: see [MenuFlow].
+## Switches to the win or lose version and colors the bots. Doesn't open the screen: see [MenuFlow].
 func show_result(player_won: bool) -> void:
 	for node in win_nodes:
 		node.visible = player_won
 	for node in lose_nodes:
 		node.visible = not player_won
+	
+	if own_figure and GameManager.own_bot:
+		own_figure.show_robot(GameManager.own_bot)
+	if opponent_figure and GameManager.opponent_bot:
+		opponent_figure.show_robot(GameManager.opponent_bot)
 
 #endregion
 

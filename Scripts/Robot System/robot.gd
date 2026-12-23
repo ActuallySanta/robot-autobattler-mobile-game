@@ -20,7 +20,18 @@ const MAX_DODGE_ACTION_CHANCE : int = 90
 ## The share of a hit's damage that still gets through a block, rounded up.
 const BLOCK_DAMAGE_SHARE : float = 0.5
 
+## How strong a random tint's color is, from 0 (white) to 1 (pure color).
+## Kept low enough that the figure's light and dark parts stay readable.
+const TINT_SATURATION : float = 0.5
+
+## How bright a random tint is, from 0 (black) to 1.
+const TINT_BRIGHTNESS : float = 1.0
+
 var name : String
+
+## The color this robot is drawn in. Random for each new robot, and sent to the other player.
+## After changing it, call [method RobotFigure.show_robot] on the figures that show this robot.
+var tint : Color
 
 var health : int
 var armor: int
@@ -64,6 +75,7 @@ var attachments : AttachmentLoadout
 func _init(_name: String, _attachments : AttachmentLoadout) -> void:
 	name = _name
 	attachments = _attachments
+	tint = generate_random_tint()
 	calculate_stats()
 
 ## Sets every stat to the total bonus from the attachments. A stat that no attachment raises is 0,
@@ -260,6 +272,11 @@ func do_action(_opponent : Robot)->Dictionary:
 #endregion
 
 #region Robot Generators
+## Returns a random hue with [constant TINT_SATURATION] and [constant TINT_BRIGHTNESS].
+## Example: [code]GameManager.own_bot.tint = Robot.generate_random_tint()[/code]
+static func generate_random_tint() -> Color:
+	return Color.from_hsv(randf(), TINT_SATURATION, TINT_BRIGHTNESS)
+
 ## Generate a robot with a random name and attachments for testing. Its stats come from the attachments
 static func generate_random() ->Robot:
 	return Robot.new("ROBOT " + str(randi_range(0,100)),AttachmentLoadout.generate_random_loadout())
@@ -276,6 +293,8 @@ static func robot_from_dict(_dict:Dictionary[String,String])->Robot:
 	var _bot = Robot.generate_empty()
 	
 	_bot.name = _dict.get("name", _bot.name)
+	#Without a valid tint, the robot keeps the random one it was created with
+	_bot.tint = Color.from_string(_dict.get("tint", ""), _bot.tint)
 	
 	var _loadout_dict = JSON.parse_string(_dict.get("attachments", "{}"))
 	if(not _loadout_dict is Dictionary):
@@ -310,6 +329,7 @@ func robot_to_dict()->Dictionary[String,String]:
 	var _dict : Dictionary[String,String] = {}
 	
 	_dict["name"] = name
+	_dict["tint"] = tint.to_html(false)
 	
 	#Empty slots are left out
 	var _loadout_dict : Dictionary = {"weapons": []}
@@ -325,7 +345,7 @@ func robot_to_dict()->Dictionary[String,String]:
 	
 	return _dict
 
-## Returns a separate robot with the same stats and attachments, so changing one doesn't change the other.
+## Returns a separate robot with the same stats, tint and attachments, so changing one doesn't change the other.
 func copy()->Robot:
 	var _copy := Robot.robot_from_dict(robot_to_dict())
 	#Health can be lower than what the attachments give, after taking damage

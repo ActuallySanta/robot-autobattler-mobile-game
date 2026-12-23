@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://rgym63il5na3" path="res://addons/primitives2d/rectangle2d.gd" id="1_rectan"]
 [ext_resource type="Script" uid="uid://janx81rynq1p" path="res://addons/primitives2d/circle2d.gd" id="2_circle"]
 [ext_resource type="Script" uid="uid://d0khfo6k52x20" path="res://addons/primitives2d/arc2d.gd" id="3_arc2d"]
+[ext_resource type="Script" uid="uid://crb7f1gtint4q" path="res://Scripts/Components/robot_figure.gd" id="4_figure"]
 
 [node name="RobotFigure" type="Control" unique_id=1017940551]
+script = ExtResource("4_figure")
 custom_minimum_size = Vector2(220, 420)
 layout_mode = 3
 anchors_preset = 0

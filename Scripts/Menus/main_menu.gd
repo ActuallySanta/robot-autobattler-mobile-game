@@ -35,7 +35,7 @@ signal attachment_slot_pressed(slot: AttachmentLoadout.Slot)
 @onready var slot_items_popup: SlotItemsPopup = $SlotItemsPopup
 
 
-## Updates the name, part icons, part titles and stats to match the selected bot, GameManager.own_bot.
+## Updates the name, robot tints, part icons, part titles and stats to match the selected bot, GameManager.own_bot.
 ## Runs by itself when the screen opens and after each swipe.
 func refresh_bot() -> void:
 	var bot: Robot = GameManager.own_bot
@@ -44,6 +44,10 @@ func refresh_bot() -> void:
 		"page": GameManager.own_bot_index + 1,
 		"count": GameManager.own_bots.size(),
 	})
+	
+	# Every page, because the neighbors are visible during a swipe.
+	for i in _robot_figures.size():
+		_robot_figures[i].show_robot(GameManager.own_bots[i])
 	
 	var loadout := bot.attachments
 	_show_part(_cortex_part, loadout.cortex)
@@ -75,6 +79,12 @@ const EMPTY_SLOT_TEXT : String = "None"
 @onready var _robot_name: LineEdit = $Margin/Content/HBoxContainer/NamePanel/RobotName
 
 @onready var _carousel: BotCarousel = $Margin/Content/BotArea/BotView/Carousel
+# One per carousel page, in the same order as GameManager.own_bots.
+@onready var _robot_figures: Array[RobotFigure] = [
+	$Margin/Content/BotArea/BotView/Carousel/Pages/Bot1/Robot,
+	$Margin/Content/BotArea/BotView/Carousel/Pages/Bot2/Robot,
+	$Margin/Content/BotArea/BotView/Carousel/Pages/Bot3/Robot,
+]
 @onready var _page_label: Label = $Margin/Content/BotArea/BotView/PageLabel
 # The text set in the scene, kept so it can be filled in again for the next bot.
 @onready var _page_template: String = _page_label.text
