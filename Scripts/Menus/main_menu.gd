@@ -8,8 +8,8 @@ class_name MainMenu
 ##     main_menu.refresh_bot()     # after changing GameManager.own_bot
 ##
 ## Fight and Inventory lead to their menus. The other buttons just emit their signal.
-## Tapping a part panel lists the items that fit it. To equip from that list, connect the
-## popup's item_selected signal; slot_items_popup.gd has an example.
+## Tapping a part panel lists the items that fit it. The first tap on an item shows its stats,
+## and a second tap equips it.
 
 #region For your code
 
@@ -30,8 +30,8 @@ signal attachment_slot_pressed(slot: AttachmentLoadout.Slot)
 ## The part icons' tint for each rarity.
 @export var rarity_colors: RarityColorSet
 
-## The popup that lists the items for a slot. Listen to its [signal SlotItemsPopup.item_selected]
-## to act on the item the player taps.
+## The popup that lists the items for a slot. Its [signal SlotItemsPopup.item_confirmed]
+## runs [method _on_slot_items_popup_item_confirmed], which equips the item.
 @onready var slot_items_popup: SlotItemsPopup = $SlotItemsPopup
 
 
@@ -58,6 +58,12 @@ func refresh_bot() -> void:
 	_accuracy_value.text = str(bot.accuracy)
 	_speed_value.text = str(bot.speed)
 
+
+func _on_slot_items_popup_item_confirmed(attachment: Attachment, slot: AttachmentLoadout.Slot) -> void:
+	# Returns false if the part is already on this bot
+	if GameManager.own_bot.equip_attachment(attachment, AttachmentLoadout.get_weapon_index(slot)):
+		refresh_bot()
+		slot_items_popup.hide()
 #endregion
 
 #region Internal
@@ -153,5 +159,6 @@ func _on_shop_button_pressed() -> void:
 
 func _on_settings_button_pressed() -> void:
 	settings_pressed.emit()
+
 
 #endregion

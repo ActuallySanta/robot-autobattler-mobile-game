@@ -75,8 +75,6 @@ layout_mode = 2
 
 [node name="CarouselPanel" type="PanelContainer" parent="Margin/Content/BotArea/BotView" unique_id=1859666988]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 380.0
 offset_bottom = 760.0
 mouse_filter = 2
@@ -108,26 +106,22 @@ default_color = Color(0.45, 0.53, 0.66, 1)
 
 [node name="Carousel" type="Control" parent="Margin/Content/BotArea/BotView" unique_id=1150325947]
 clip_contents = true
-focus_mode = 1
-layout_mode = 0
+anchors_preset = 0
 offset_left = 4.0
 offset_top = 4.0
 offset_right = 376.0
 offset_bottom = 756.0
+focus_mode = 1
 script = ExtResource("3_botcar")
 
 [node name="Pages" type="Control" parent="Margin/Content/BotArea/BotView/Carousel" unique_id=1894014773]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
+anchors_preset = 0
 offset_right = 1116.0
 offset_bottom = 752.0
 mouse_filter = 2
 
 [node name="Bot1" type="Control" parent="Margin/Content/BotArea/BotView/Carousel/Pages" unique_id=360306891]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
+anchors_preset = 0
 offset_right = 372.0
 offset_bottom = 752.0
 mouse_filter = 2
@@ -142,9 +136,8 @@ offset_bottom = 502.0
 scale = Vector2(1.4, 1.4)
 
 [node name="Bot2" type="Control" parent="Margin/Content/BotArea/BotView/Carousel/Pages" unique_id=1224797399]
-layout_mode = 0
+anchors_preset = 0
 offset_left = 372.0
-offset_top = 0.0
 offset_right = 744.0
 offset_bottom = 752.0
 mouse_filter = 2
@@ -159,9 +152,8 @@ offset_bottom = 502.0
 scale = Vector2(1.4, 1.4)
 
 [node name="Bot3" type="Control" parent="Margin/Content/BotArea/BotView/Carousel/Pages" unique_id=82580005]
-layout_mode = 0
+anchors_preset = 0
 offset_left = 744.0
-offset_top = 0.0
 offset_right = 1116.0
 offset_bottom = 752.0
 mouse_filter = 2
@@ -177,7 +169,6 @@ scale = Vector2(1.4, 1.4)
 
 [node name="PageLabel" type="Label" parent="Margin/Content/BotArea/BotView" unique_id=1842951340]
 layout_mode = 0
-offset_left = 0.0
 offset_top = 706.0
 offset_right = 380.0
 offset_bottom = 746.0
@@ -187,15 +178,14 @@ horizontal_alignment = 1
 [node name="CortexPanel" type="PanelContainer" parent="Margin/Content/BotArea/BotView" unique_id=369780693]
 layout_mode = 0
 offset_left = 400.0
-offset_top = 0.0
 offset_right = 672.0
 offset_bottom = 136.0
 
-[node name="Part" type="HBoxContainer" parent="Margin/Content/BotArea/BotView/CortexPanel"]
+[node name="Part" type="HBoxContainer" parent="Margin/Content/BotArea/BotView/CortexPanel" unique_id=1409656426]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Icon" type="TextureRect" parent="Margin/Content/BotArea/BotView/CortexPanel/Part"]
+[node name="Icon" type="TextureRect" parent="Margin/Content/BotArea/BotView/CortexPanel/Part" unique_id=455158867]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 size_flags_vertical = 4
@@ -217,7 +207,7 @@ autowrap_mode = 3
 text_overrun_behavior = 3
 max_lines_visible = 4
 
-[node name="SlotButton" parent="Margin/Content/BotArea/BotView/CortexPanel" instance=ExtResource("6_slotbt")]
+[node name="SlotButton" parent="Margin/Content/BotArea/BotView/CortexPanel" unique_id=1218656232 instance=ExtResource("6_slotbt")]
 layout_mode = 2
 
 [node name="Weapon1Panel" type="PanelContainer" parent="Margin/Content/BotArea/BotView" unique_id=432280416]
@@ -227,11 +217,11 @@ offset_top = 156.0
 offset_right = 672.0
 offset_bottom = 292.0
 
-[node name="Part" type="HBoxContainer" parent="Margin/Content/BotArea/BotView/Weapon1Panel"]
+[node name="Part" type="HBoxContainer" parent="Margin/Content/BotArea/BotView/Weapon1Panel" unique_id=1843333938]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Icon" type="TextureRect" parent="Margin/Content/BotArea/BotView/Weapon1Panel/Part"]
+[node name="Icon" type="TextureRect" parent="Margin/Content/BotArea/BotView/Weapon1Panel/Part" unique_id=1047287994]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 size_flags_vertical = 4
@@ -253,7 +243,7 @@ autowrap_mode = 3
 text_overrun_behavior = 3
 max_lines_visible = 4
 
-[node name="SlotButton" parent="Margin/Content/BotArea/BotView/Weapon1Panel" instance=ExtResource("6_slotbt")]
+[node name="SlotButton" parent="Margin/Content/BotArea/BotView/Weapon1Panel" unique_id=1145336630 instance=ExtResource("6_slotbt")]
 layout_mode = 2
 slot = 1
 
@@ -264,11 +254,11 @@ offset_top = 312.0
 offset_right = 672.0
 offset_bottom = 448.0
 
-[node name="Part" type="HBoxContainer" parent="Margin/Content/BotArea/BotView/Weapon2Panel"]
+[node name="Part" type="HBoxContainer" parent="Margin/Content/BotArea/BotView/Weapon2Panel" unique_id=868166100]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Icon" type="TextureRect" parent="Margin/Content/BotArea/BotView/Weapon2Panel/Part"]
+[node name="Icon" type="TextureRect" parent="Margin/Content/BotArea/BotView/Weapon2Panel/Part" unique_id=1602590202]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 size_flags_vertical = 4
@@ -290,7 +280,7 @@ autowrap_mode = 3
 text_overrun_behavior = 3
 max_lines_visible = 4
 
-[node name="SlotButton" parent="Margin/Content/BotArea/BotView/Weapon2Panel" instance=ExtResource("6_slotbt")]
+[node name="SlotButton" parent="Margin/Content/BotArea/BotView/Weapon2Panel" unique_id=1578887664 instance=ExtResource("6_slotbt")]
 layout_mode = 2
 slot = 2
 
@@ -301,11 +291,11 @@ offset_top = 468.0
 offset_right = 672.0
 offset_bottom = 604.0
 
-[node name="Part" type="HBoxContainer" parent="Margin/Content/BotArea/BotView/ChassisPanel"]
+[node name="Part" type="HBoxContainer" parent="Margin/Content/BotArea/BotView/ChassisPanel" unique_id=1080517944]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Icon" type="TextureRect" parent="Margin/Content/BotArea/BotView/ChassisPanel/Part"]
+[node name="Icon" type="TextureRect" parent="Margin/Content/BotArea/BotView/ChassisPanel/Part" unique_id=1538832894]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 size_flags_vertical = 4
@@ -327,7 +317,7 @@ autowrap_mode = 3
 text_overrun_behavior = 3
 max_lines_visible = 4
 
-[node name="SlotButton" parent="Margin/Content/BotArea/BotView/ChassisPanel" instance=ExtResource("6_slotbt")]
+[node name="SlotButton" parent="Margin/Content/BotArea/BotView/ChassisPanel" unique_id=1779430554 instance=ExtResource("6_slotbt")]
 layout_mode = 2
 slot = 3
 
@@ -338,11 +328,11 @@ offset_top = 624.0
 offset_right = 672.0
 offset_bottom = 760.0
 
-[node name="Part" type="HBoxContainer" parent="Margin/Content/BotArea/BotView/MovementPanel"]
+[node name="Part" type="HBoxContainer" parent="Margin/Content/BotArea/BotView/MovementPanel" unique_id=2089242298]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Icon" type="TextureRect" parent="Margin/Content/BotArea/BotView/MovementPanel/Part"]
+[node name="Icon" type="TextureRect" parent="Margin/Content/BotArea/BotView/MovementPanel/Part" unique_id=1616770217]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 size_flags_vertical = 4
@@ -364,7 +354,7 @@ autowrap_mode = 3
 text_overrun_behavior = 3
 max_lines_visible = 4
 
-[node name="SlotButton" parent="Margin/Content/BotArea/BotView/MovementPanel" instance=ExtResource("6_slotbt")]
+[node name="SlotButton" parent="Margin/Content/BotArea/BotView/MovementPanel" unique_id=516247800 instance=ExtResource("6_slotbt")]
 layout_mode = 2
 slot = 4
 
@@ -509,7 +499,7 @@ text = "Build {build}"
 horizontal_alignment = 1
 script = ExtResource("5_buildi")
 
-[node name="SlotItemsPopup" parent="." instance=ExtResource("7_slotit")]
+[node name="SlotItemsPopup" parent="." unique_id=1345446946 instance=ExtResource("7_slotit")]
 visible = false
 layout_mode = 1
 
@@ -525,3 +515,4 @@ layout_mode = 1
 [connection signal="pressed" from="Margin/Content/Navigation/FightButton" to="." method="_on_fight_button_pressed"]
 [connection signal="pressed" from="Margin/Content/Navigation/ShopButton" to="." method="_on_shop_button_pressed"]
 [connection signal="pressed" from="Margin/Content/Navigation/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="item_confirmed" from="SlotItemsPopup" to="." method="_on_slot_items_popup_item_confirmed"]
