@@ -7,7 +7,7 @@ class_name MainMenu
 ##     main_menu.shop_pressed.connect(open_shop)
 ##     main_menu.refresh_bot()     # after changing GameManager.own_bot
 ##
-## Fight and Inventory lead to their menus. The other buttons just emit their signal.
+## Fight, Inventory and Settings lead to their menus. The other buttons just emit their signal.
 ## Tapping a part panel lists the items that fit it. The first tap on an item shows its stats,
 ## and a second tap equips it.
 
@@ -21,7 +21,7 @@ signal trade_pressed
 signal fight_pressed
 ## The player pressed Shop. Placeholder: not connected yet.
 signal shop_pressed
-## The player pressed Settings. Placeholder: not connected yet.
+## The player pressed Settings.
 signal settings_pressed
 ## The player tapped a part panel. [param slot] says which one.
 ## The popup with the items that fit it is already open.

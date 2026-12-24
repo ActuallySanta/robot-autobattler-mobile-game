@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://b5a4p4ghthl5r" path="res://Scenes/Menus/main_menu.tscn" id="11_menu"]
 [ext_resource type="PackedScene" uid="uid://dc4xct64fe6kh" path="res://Scenes/Menus/Fight Menu/fight_mode_menu.tscn" id="12_menu"]
 [ext_resource type="PackedScene" uid="uid://g5df3radceu0" path="res://Scenes/Menus/Inventory Menu/inventory_menu.tscn" id="12_rfjv2"]
+[ext_resource type="PackedScene" uid="uid://b2e4hpuu5g1hs" path="res://Scenes/Menus/Shop Menu/shop_menu.tscn" id="13_1phco"]
+[ext_resource type="PackedScene" uid="uid://bg1tgwjheacc0" path="res://Scenes/Menus/settings_menu.tscn" id="14_settin"]
 
 [node name="Game" type="Node2D" unique_id=1076262781]
 
@@ -57,6 +59,12 @@ visible = false
 [node name="InventoryMenu" parent="CanvasLayer" unique_id=1115892375 instance=ExtResource("12_rfjv2")]
 visible = false
 
+[node name="ShopMenu" parent="CanvasLayer" unique_id=1974483919 instance=ExtResource("13_1phco")]
+visible = false
+
+[node name="SettingsMenu" parent="CanvasLayer" unique_id=861128286 instance=ExtResource("14_settin")]
+visible = false
+
 [node name="KeyboardSlide" type="Node" parent="." unique_id=731904514 node_paths=PackedStringArray("layer")]
 script = ExtResource("10_kbslide")
 layer = NodePath("../CanvasLayer")
@@ -67,6 +75,7 @@ layer = NodePath("../CanvasLayer")
 [connection signal="opponent_accepted" from="Networking Handler" to="CanvasLayer/PreFightMenu" method="show_opponent_accepted"]
 [connection signal="fight_pressed" from="CanvasLayer/MainMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("FightModeMenu")]]
 [connection signal="inventory_pressed" from="CanvasLayer/MainMenu" to="CanvasLayer" method="_on_main_menu_inventory_pressed"]
+[connection signal="settings_pressed" from="CanvasLayer/MainMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("SettingsMenu")]]
 [connection signal="back_pressed" from="CanvasLayer/FightModeMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("MainMenu")]]
 [connection signal="pvp_pressed" from="CanvasLayer/FightModeMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("MatchMenu")]]
 [connection signal="back_pressed" from="CanvasLayer/MatchMenu" to="TubeClient" method="leave_session"]
@@ -82,3 +91,4 @@ layer = NodePath("../CanvasLayer")
 [connection signal="continued" from="CanvasLayer/ItemTransferMenu" to="TubeClient" method="leave_session"]
 [connection signal="continued" from="CanvasLayer/ItemTransferMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("MainMenu")]]
 [connection signal="back_pressed" from="CanvasLayer/InventoryMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("MainMenu")]]
+[connection signal="back_pressed" from="CanvasLayer/SettingsMenu" to="CanvasLayer" method="show_menu" binds= [NodePath("MainMenu")]]

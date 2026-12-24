@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 GameManager="*uid://cqwefn0plooa2"
 ItemDropManager="*uid://cweksupn3drtl"
 InventoryManager="*uid://dovbld2fp4mfx"
+SaveManager="*uid://dq683ddigudm3"
 
 [display]
 

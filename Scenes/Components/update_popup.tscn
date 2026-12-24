@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://smcqq5po6vyw"]
+
+[ext_resource type="Theme" uid="uid://d060ni3uxl0t" path="res://Themes/menu_theme.tres" id="1_menuth"]
+[ext_resource type="Script" uid="uid://bdcbc662eqayd" path="res://Scripts/Components/update_popup.gd" id="2_update"]
+
+[node name="UpdatePopup" type="ColorRect" unique_id=473325479]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_menuth")
+color = Color(0, 0, 0, 0.7)
+script = ExtResource("2_update")
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1325751916]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=12968688]
+custom_minimum_size = Vector2(580, 0)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Center/Panel" unique_id=1512915027]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Center/Panel/Content" unique_id=1582760793]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "A new version is ready"
+horizontal_alignment = 1
+
+[node name="Builds" type="Label" parent="Center/Panel/Content" unique_id=669244863]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "This build: {current}
+Newest: {latest}"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Warning" type="Label" parent="Center/Panel/Content" unique_id=1018422852]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.55, 0.5, 1)
+theme_override_font_sizes/font_size = 24
+text = "Progress isn't saved yet, so updating resets your bots, items and bits."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Panel/Content" unique_id=146698543]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="CancelButton" type="Button" parent="Center/Panel/Content/Buttons" unique_id=302997310]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cancel"
+
+[node name="UpdateButton" type="Button" parent="Center/Panel/Content/Buttons" unique_id=1085277827]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Update"
+
+[connection signal="pressed" from="Center/Panel/Content/Buttons/CancelButton" to="." method="hide"]
+[connection signal="pressed" from="Center/Panel/Content/Buttons/UpdateButton" to="." method="_on_update_button_pressed"]

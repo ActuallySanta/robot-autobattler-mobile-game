@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://b2e4hpuu5g1hs"]
+
+[ext_resource type="Script" uid="uid://di531uskj0tt5" path="res://Scripts/Menus/Shop Menu/shop_menu.gd" id="1_qjd5d"]
+[ext_resource type="PackedScene" uid="uid://djcu7771e51yw" path="res://Scenes/Menus/Inventory Menu/item_slot.tscn" id="2_aqyfj"]
+
+[node name="ShopMenu" type="Control" unique_id=1115892375]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_qjd5d")
+
+[node name="Content" type="VBoxContainer" parent="." unique_id=284720054]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=582006244]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09, 0.11, 0.15, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=611622856]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 48
+
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=562052789]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+theme_override_constants/separation = 20
+
+[node name="NamePanel" type="PanelContainer" parent="Margin/Content" unique_id=581479617]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Title" type="Label" parent="Margin/Content/NamePanel" unique_id=667834813]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Shop"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Margin/Content" unique_id=52665907]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+scroll_deadzone = 24
+
+[node name="Item Container" type="GridContainer" parent="Margin/Content/ScrollContainer" unique_id=1374654038]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+columns = 5
+
+[node name="Item Slot" parent="Margin/Content/ScrollContainer/Item Container" unique_id=1632102875 instance=ExtResource("2_aqyfj")]
+layout_mode = 2
+
+[node name="Item Slot2" parent="Margin/Content/ScrollContainer/Item Container" unique_id=1584123513 instance=ExtResource("2_aqyfj")]
+layout_mode = 2
+
+[node name="Item Slot3" parent="Margin/Content/ScrollContainer/Item Container" unique_id=1488411948 instance=ExtResource("2_aqyfj")]
+layout_mode = 2
+
+[node name="Item Slot4" parent="Margin/Content/ScrollContainer/Item Container" unique_id=1374591557 instance=ExtResource("2_aqyfj")]
+layout_mode = 2
+
+[node name="Item Slot5" parent="Margin/Content/ScrollContainer/Item Container" unique_id=800933455 instance=ExtResource("2_aqyfj")]
+layout_mode = 2
+
+[node name="Item Slot6" parent="Margin/Content/ScrollContainer/Item Container" unique_id=99861585 instance=ExtResource("2_aqyfj")]
+layout_mode = 2
+
+[node name="Item Slot7" parent="Margin/Content/ScrollContainer/Item Container" unique_id=400541166 instance=ExtResource("2_aqyfj")]
+layout_mode = 2
+
+[node name="Item Slot8" parent="Margin/Content/ScrollContainer/Item Container" unique_id=504620765 instance=ExtResource("2_aqyfj")]
+layout_mode = 2
+
+[node name="Item Slot9" parent="Margin/Content/ScrollContainer/Item Container" unique_id=2142709681 instance=ExtResource("2_aqyfj")]
+layout_mode = 2
+
+[node name="Item Slot10" parent="Margin/Content/ScrollContainer/Item Container" unique_id=846545956 instance=ExtResource("2_aqyfj")]
+layout_mode = 2
+
+[node name="Info Panel" type="PanelContainer" parent="Margin/Content" unique_id=1868620850]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+
+[node name="Stats" type="HBoxContainer" parent="Margin/Content/Info Panel" unique_id=1115459160]
+layout_mode = 2
+
+[node name="Item Info Label" type="Label" parent="Margin/Content/Info Panel/Stats" unique_id=1009182014]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
+text = "STATS STATS STATS"
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+resize_font_to_fit = true
+minimum_font_size = 16
+maximum_font_size = 40
+
+[node name="Part Stat Info Label" type="Label" parent="Margin/Content/Info Panel/Stats" unique_id=853992035]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
+text = "STATS STATS STATS"
+vertical_alignment = 1
+clip_text = true
+resize_font_to_fit = true
+minimum_font_size = 16
+maximum_font_size = 40
+
+[node name="BackButton" type="Button" parent="Margin/Content" unique_id=1204417733]
+custom_minimum_size = Vector2(300, 88)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Back"
+
+[connection signal="pressed" from="Margin/Content/BackButton" to="." method="_on_back_button_pressed"]

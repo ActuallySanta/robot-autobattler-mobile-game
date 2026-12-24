@@ -78,6 +78,12 @@ jobs:
           ~/godot/godot --headless --export-release "Web" Builds/Web/index.html
           test -f Builds/Web/index.pck
 
+      - name: Publish the build stamp
+        # The same stamp, next to index.html, so a running game can fetch the
+        # live one and see whether a newer build is out (Settings > Check for
+        # update, WebUpdater).
+        run: cp build_info.txt Builds/Web/build_info.txt
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: Builds/Web

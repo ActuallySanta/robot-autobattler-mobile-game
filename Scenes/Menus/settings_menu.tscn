@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://bg1tgwjheacc0"]
+
+[ext_resource type="Theme" uid="uid://d060ni3uxl0t" path="res://Themes/menu_theme.tres" id="1_menuth"]
+[ext_resource type="Script" uid="uid://g5moch0fuw3f" path="res://Scripts/Menus/settings_menu.gd" id="2_settin"]
+[ext_resource type="Script" uid="uid://cpvdf055worvs" path="res://Scripts/Components/build_info_label.gd" id="3_buildi"]
+[ext_resource type="Script" uid="uid://ydwibhmtswqu" path="res://Scripts/Components/web_updater.gd" id="4_webupd"]
+[ext_resource type="PackedScene" uid="uid://smcqq5po6vyw" path="res://Scenes/Components/update_popup.tscn" id="5_update"]
+
+[node name="SettingsMenu" type="Control" unique_id=1290364707]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_menuth")
+script = ExtResource("2_settin")
+checking_text = "Checking…"
+up_to_date_text = "You're on the newest version"
+check_failed_text = "Couldn't check. Are you online?"
+not_web_text = "Updates only apply to the web version"
+updating_text = "Downloading the update. The game will reload by itself."
+update_failed_text = "Couldn't download the update. Try again later."
+
+[node name="Background" type="ColorRect" parent="." unique_id=1274994638]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09, 0.11, 0.15, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1400522387]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 48
+
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=1178512264]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="HeaderPanel" type="PanelContainer" parent="Margin/Content" unique_id=1072725233]
+custom_minimum_size = Vector2(520, 120)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Header" type="Label" parent="Margin/Content/HeaderPanel" unique_id=1558686988]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="Options" type="VBoxContainer" parent="Margin/Content" unique_id=615614728]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="BuildInfo" type="Label" parent="Margin/Content/Options" unique_id=1778477907]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Build {build}"
+horizontal_alignment = 1
+autowrap_mode = 3
+script = ExtResource("3_buildi")
+
+[node name="UpdateButton" type="Button" parent="Margin/Content/Options" unique_id=1311258715]
+custom_minimum_size = Vector2(400, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Check for update"
+
+[node name="Status" type="Label" parent="Margin/Content/Options" unique_id=1848902465]
+layout_mode = 2
+text = "The answer shows here"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="Margin/Content" unique_id=2024394490]
+custom_minimum_size = Vector2(300, 88)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Back"
+
+[node name="UpdatePopup" parent="." unique_id=1820845654 instance=ExtResource("5_update")]
+visible = false
+layout_mode = 1
+
+[node name="WebUpdater" type="Node" parent="." unique_id=783213726]
+script = ExtResource("4_webupd")
+
+[node name="Request" type="HTTPRequest" parent="WebUpdater" unique_id=1712498184]
+timeout = 10.0
+
+[connection signal="pressed" from="Margin/Content/Options/UpdateButton" to="." method="_on_update_button_pressed"]
+[connection signal="pressed" from="Margin/Content/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="update_confirmed" from="UpdatePopup" to="." method="_on_update_popup_update_confirmed"]
+[connection signal="check_finished" from="WebUpdater" to="." method="_on_web_updater_check_finished"]
+[connection signal="update_failed" from="WebUpdater" to="." method="_on_web_updater_update_failed"]
+[connection signal="request_completed" from="WebUpdater/Request" to="WebUpdater" method="_on_request_completed"]
