@@ -144,38 +144,6 @@ offset_right = 252.0
 offset_bottom = 502.0
 scale = Vector2(1.4, 1.4)
 
-[node name="Bot2" type="Control" parent="Margin/Content/BotArea/BotView/Carousel/Pages" unique_id=1224797399]
-anchors_preset = 0
-offset_left = 372.0
-offset_right = 744.0
-offset_bottom = 752.0
-mouse_filter = 2
-
-[node name="Robot" parent="Margin/Content/BotArea/BotView/Carousel/Pages/Bot2" unique_id=318754122 instance=ExtResource("4_robotf")]
-modulate = Color(0.5, 0.75, 1, 1)
-layout_mode = 0
-offset_left = 32.0
-offset_top = 82.0
-offset_right = 252.0
-offset_bottom = 502.0
-scale = Vector2(1.4, 1.4)
-
-[node name="Bot3" type="Control" parent="Margin/Content/BotArea/BotView/Carousel/Pages" unique_id=82580005]
-anchors_preset = 0
-offset_left = 744.0
-offset_right = 1116.0
-offset_bottom = 752.0
-mouse_filter = 2
-
-[node name="Robot" parent="Margin/Content/BotArea/BotView/Carousel/Pages/Bot3" unique_id=1547508574 instance=ExtResource("4_robotf")]
-modulate = Color(0.5, 0.75, 1, 1)
-layout_mode = 0
-offset_left = 32.0
-offset_top = 82.0
-offset_right = 252.0
-offset_bottom = 502.0
-scale = Vector2(1.4, 1.4)
-
 [node name="PageLabel" type="Label" parent="Margin/Content/BotArea/BotView" unique_id=1842951340]
 layout_mode = 0
 offset_top = 706.0

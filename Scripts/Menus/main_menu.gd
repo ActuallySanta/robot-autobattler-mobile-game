@@ -82,8 +82,6 @@ const EMPTY_SLOT_TEXT : String = "None"
 # One per carousel page, in the same order as GameManager.own_bots.
 @onready var _robot_figures: Array[RobotFigure] = [
 	$Margin/Content/BotArea/BotView/Carousel/Pages/Bot1/Robot,
-	$Margin/Content/BotArea/BotView/Carousel/Pages/Bot2/Robot,
-	$Margin/Content/BotArea/BotView/Carousel/Pages/Bot3/Robot,
 ]
 @onready var _page_label: Label = $Margin/Content/BotArea/BotView/PageLabel
 # The text set in the scene, kept so it can be filled in again for the next bot.
