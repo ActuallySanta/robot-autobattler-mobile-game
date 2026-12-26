@@ -3,7 +3,7 @@ class_name AttachmentChassis
 
 ## The least health a robot with a chassis can have at full health.
 ## Health bonuses only show once their total is higher than this.
-const MINIMUM_HEALTH : int = 10
+const MINIMUM_HEALTH : int = 40
 
 ## The armor every chassis gives, on top of its rarity value.
 const BASE_ARMOR : int = 0
@@ -21,7 +21,7 @@ func _init() -> void:
 func calculate_stat_addition() -> Dictionary[Robot.AffectedStat,int]:
 	super()
 	var _prefix_armor : int = stat_effects.get(Robot.AffectedStat.ARMOR, 0)
-	stat_effects[Robot.AffectedStat.ARMOR] = BASE_ARMOR + rarity_values[rarity] + _prefix_armor
+	stat_effects[Robot.AffectedStat.ARMOR] = BASE_ARMOR + get_rarity_value(Robot.AffectedStat.ARMOR) + _prefix_armor
 	return stat_effects
 
 ## Returns a chassis with a random rarity and a random name.

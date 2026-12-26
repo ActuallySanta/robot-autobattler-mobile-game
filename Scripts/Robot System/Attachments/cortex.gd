@@ -8,9 +8,9 @@ enum Personality{
 	UNPREDICTABLE = 3,
 }
 
-## The least accuracy (percent chance to hit) a robot has with each personality.
-## Accuracy bonuses only show once their total is higher than this.
-const MINIMUM_ACCURACY : Dictionary[Personality,int] = {
+## The accuracy (percent chance to hit) each personality starts with.
+## Accuracy bonuses are added on top, up to [constant Robot.MAX_ACCURACY].
+const BASE_ACCURACY : Dictionary[Personality,int] = {
 	Personality.AGGRESSIVE: 40,
 	Personality.DEFENSIVE: 50,
 	Personality.EVASIVE: 60,
@@ -63,9 +63,9 @@ static func generate_set_rarity_attachment(_rarity : ItemDropManager.Rarity) -> 
 	InventoryManager.add_item_to_inventory(_attachment)
 	return _attachment
 
-## Returns the least accuracy a robot with this cortex can have, set by its personality.
-func get_minimum_accuracy() -> int:
-	return MINIMUM_ACCURACY.get(curr_personality, 0)
+## Returns the accuracy a robot with this cortex has before any bonuses, set by its personality.
+func get_base_accuracy() -> int:
+	return BASE_ACCURACY.get(curr_personality, 0)
 
 func attachment_to_dict() -> Dictionary:
 	var _dict := super()

@@ -20,7 +20,7 @@ func _init() -> void:
 func calculate_stat_addition() -> Dictionary[Robot.AffectedStat,int]:
 	super()
 	var _prefix_dodge : int = stat_effects.get(Robot.AffectedStat.DODGE, 0)
-	stat_effects[Robot.AffectedStat.DODGE] = BASE_DODGE + rarity_values[rarity] + _prefix_dodge * DODGE_PREFIX_MULTIPLIER
+	stat_effects[Robot.AffectedStat.DODGE] = BASE_DODGE + get_rarity_value(Robot.AffectedStat.DODGE) + _prefix_dodge * DODGE_PREFIX_MULTIPLIER
 	return stat_effects
 
 ## Returns a movement enabler with a random rarity and a random name.
