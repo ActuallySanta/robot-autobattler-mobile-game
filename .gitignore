@@ -7,3 +7,6 @@
 
 # Written by the web deploy workflow (shown on the main menu by BuildInfoLabel)
 /build_info.txt
+
+# Temporary copies of extension DLLs that Godot makes on Windows while the editor is open
+~*.dll
