@@ -145,6 +145,7 @@ offset_bottom = 502.0
 scale = Vector2(1.4, 1.4)
 
 [node name="PageLabel" type="Label" parent="Margin/Content/BotArea/BotView" unique_id=1842951340]
+visible = false
 layout_mode = 0
 offset_top = 706.0
 offset_right = 380.0
