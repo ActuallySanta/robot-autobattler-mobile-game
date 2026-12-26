@@ -1,7 +1,7 @@
 extends Node
 
 ## How many bots the player has. The main menu's carousel needs one page for each.
-const OWN_BOT_COUNT : int = 3
+const OWN_BOT_COUNT : int = 1
 
 ## Every bot the player can pick from. Random for now.
 var own_bots : Array[Robot] = []
