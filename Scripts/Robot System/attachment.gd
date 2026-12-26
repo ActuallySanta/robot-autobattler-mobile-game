@@ -28,6 +28,41 @@ const PREFIX_PATHS : Dictionary[Prefixes,String] = {
 ## Open Resources/Attachment System/attachment_icons.tres in the Inspector to change an icon.
 const ICON_SET_PATH : String = "uid://d4wnnxrbn832"
 
+## How much one bonus adds to health, attack power, armor or speed, for each rarity.
+## Each rarity is about 1.2 times the one before it.
+const RARITY_VALUES : Dictionary[ItemDropManager.Rarity,int] = {
+	ItemDropManager.Rarity.COMMON: 10,
+	ItemDropManager.Rarity.UNCOMMON: 12,
+	ItemDropManager.Rarity.RARE: 14,
+	ItemDropManager.Rarity.VERY_RARE: 17,
+	ItemDropManager.Rarity.VERY_VERY_RARE: 21,
+	ItemDropManager.Rarity.MYTHIC: 25,
+	ItemDropManager.Rarity.LEGENDARY: 30,
+	ItemDropManager.Rarity.UBER_LEGENDARY: 36,
+	ItemDropManager.Rarity.TURBO_LEGENDARY: 43,
+}
+
+## How many percentage points one bonus adds to the stats in [constant PERCENT_STATS], for each rarity.
+## Smaller than [constant RARITY_VALUES], because these stats have a maximum
+## ([constant Robot.MAX_ACCURACY] and [constant Robot.MAX_DODGE]).
+const PERCENT_RARITY_VALUES : Dictionary[ItemDropManager.Rarity,int] = {
+	ItemDropManager.Rarity.COMMON: 2,
+	ItemDropManager.Rarity.UNCOMMON: 3,
+	ItemDropManager.Rarity.RARE: 4,
+	ItemDropManager.Rarity.VERY_RARE: 5,
+	ItemDropManager.Rarity.VERY_VERY_RARE: 6,
+	ItemDropManager.Rarity.MYTHIC: 7,
+	ItemDropManager.Rarity.LEGENDARY: 8,
+	ItemDropManager.Rarity.UBER_LEGENDARY: 9,
+	ItemDropManager.Rarity.TURBO_LEGENDARY: 10,
+}
+
+## The stats that are a percent chance, so they use [constant PERCENT_RARITY_VALUES].
+const PERCENT_STATS : Array[Robot.AffectedStat] = [
+	Robot.AffectedStat.ACCURACY,
+	Robot.AffectedStat.DODGE,
+]
+
 var attachment_names : Array[String]
 
 var attached_prefixes : Array[AttachmentPrefix] = []
@@ -62,18 +97,6 @@ var title : String:
 		push_warning("Attempted to modify read-only property 'title'")
 
 var stat_effects : Dictionary[Robot.AffectedStat,int] = {}
-
-var rarity_values : Dictionary[ItemDropManager.Rarity,int] ={
-	ItemDropManager.Rarity.COMMON : 1,
-	ItemDropManager.Rarity.UNCOMMON:2,
-	ItemDropManager.Rarity.RARE:4,
-	ItemDropManager.Rarity.VERY_RARE:8,
-	ItemDropManager.Rarity.VERY_VERY_RARE:16,
-	ItemDropManager.Rarity.MYTHIC:32,
-	ItemDropManager.Rarity.LEGENDARY:64,
-	ItemDropManager.Rarity.UBER_LEGENDARY:128,
-	ItemDropManager.Rarity.TURBO_LEGENDARY:256,
-}
 
 ## Returns a plain attachment without a name. Each attachment type overrides this to return its own type.
 ## The rarity is random.
@@ -128,6 +151,13 @@ func load_from_dict(_dict : Dictionary) -> void:
 	
 	calculate_stat_addition()
 
+## Returns how much one bonus to [param _stat] is worth at this attachment's rarity:
+## percentage points for accuracy and dodge, plain points for every other stat.
+## Example: [code]weapon.get_rarity_value(Robot.AffectedStat.ATTACK_POWER)[/code]
+func get_rarity_value(_stat : Robot.AffectedStat) -> int:
+	if(_stat in PERCENT_STATS): return PERCENT_RARITY_VALUES[rarity]
+	return RARITY_VALUES[rarity]
+
 ## Recalculates [member stat_effects] from the attached prefixes and the rarity, and returns it.
 func calculate_stat_addition() -> Dictionary[Robot.AffectedStat,int]:
 	#Start over, so calling this twice doesn't add everything twice
@@ -138,6 +168,6 @@ func calculate_stat_addition() -> Dictionary[Robot.AffectedStat,int]:
 		for _stat in prefix.affected_stats:
 			#Get the stat and add the amount of weight 
 			#that the attachment's rarity can contribute
-			stat_effects[_stat] = stat_effects.get(_stat, 0) + rarity_values[rarity]
+			stat_effects[_stat] = stat_effects.get(_stat, 0) + get_rarity_value(_stat)
 	
 	return stat_effects

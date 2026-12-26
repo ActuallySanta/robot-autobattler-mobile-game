@@ -8,6 +8,9 @@ const MIN_HIT_DAMAGE : int = 1
 ## Keeps two heavily armored bots from fighting forever.
 const MIN_HIT_POWER_SHARE : float = 0.2
 
+## The highest [member accuracy] can go, so attacks can always miss.
+const MAX_ACCURACY : int = 80
+
 ## The highest [member dodge] can go, so fights still end.
 const MAX_DODGE : int = 60
 
@@ -38,11 +41,10 @@ var armor: int
 
 var attack_power : int
 
-##Percent chance for an attack to hit, clamped to 100
+## Percent chance for an attack to hit, clamped to [constant MAX_ACCURACY].
 var accuracy:int:
-	#Clamp accuracy to 100
 	set(val):
-		accuracy = clampi(val,0,100)
+		accuracy = clampi(val,0,MAX_ACCURACY)
 	get: return accuracy
 var speed : int
 
@@ -80,7 +82,8 @@ func _init(_name: String, _attachments : AttachmentLoadout) -> void:
 
 ## Sets every stat to the total bonus from the attachments. A stat that no attachment raises is 0,
 ## with two exceptions: a chassis keeps health at [constant AttachmentChassis.MINIMUM_HEALTH] or more,
-## and a cortex keeps accuracy at its personality's [constant AttachmentCortex.MINIMUM_ACCURACY] or more.
+## and a cortex adds its personality's [constant AttachmentCortex.BASE_ACCURACY] to accuracy.
+## Accuracy and dodge stop at [constant MAX_ACCURACY] and [constant MAX_DODGE].
 ## Call it after changing [member attachments]. It also restores health lost in a fight,
 ## and sets [member Attachment.attached_robot] to this robot on every equipped attachment.
 func calculate_stats() -> void:
@@ -100,9 +103,11 @@ func calculate_stats() -> void:
 		health = maxi(health, AttachmentChassis.MINIMUM_HEALTH)
 	attack_power = _totals.get(AffectedStat.ATTACK_POWER, 0)
 	armor = _totals.get(AffectedStat.ARMOR, 0)
-	accuracy = _totals.get(AffectedStat.ACCURACY, 0)
+	#Add everything up before setting accuracy, because setting it applies the maximum
+	var _total_accuracy : int = _totals.get(AffectedStat.ACCURACY, 0)
 	if(attachments.cortex):
-		accuracy = maxi(accuracy, attachments.cortex.get_minimum_accuracy())
+		_total_accuracy += attachments.cortex.get_base_accuracy()
+	accuracy = _total_accuracy
 	speed = _totals.get(AffectedStat.SPEED, 0)
 	dodge = _totals.get(AffectedStat.DODGE, 0)
 
